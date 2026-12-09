@@ -66,7 +66,30 @@ carries the structure. The generator's reading:
 - B5. A block whose class starts with Y is not-yet-in-force
   replacement text. It is excluded and counted (the count is
   reported per build in `results/counts.json`). The corpus
-  describes the law in force in the consolidation.
+  describes the law in force in the consolidation. One
+  interaction of this rule is stated plainly (reader-feedback
+  review, Dec 9, 2026): an in-force section that cites a
+  not-yet-in-force section of the same Act faults, because
+  the target is excluded here. Example: the Veterinary
+  Professionals Act, 2024, s. 100 (in force) cites the Act's
+  own s. 93, which sits in a not-yet-in-force Part. The row
+  is a real internal fault row produced by this scope rule,
+  not a drafting defect and not an extraction error, and the
+  README limits name it.
+- B7. Sections present in the text but classed as
+  subdivisions, and the intermediate levels of code-style
+  instruments (reader-feedback fix, Dec 9, 2026):
+  (a) a subsection-class block whose text opens with a
+  section label and a subsection designator ("5. (1) ...",
+  O. Reg. 135/98 s. 5) opens that section; the block is its
+  first subdivision. (b) In a code-style instrument, a
+  section label with four or more dotted components
+  (1.1.1.4) carries its intermediate "Section" levels
+  (1.1, 1.1.1) with it: every proper prefix with two or
+  more components is added as a label-only section in the
+  same context, because the codes cite that level by
+  number ("Section 5.3"). Ordinary dotted labels of three
+  or fewer components are untouched.
 - B6. Text inside `<table>` elements carries no section
   structure, so it never creates sections or subdivisions.
   References inside table text are a class of their own
@@ -135,7 +158,14 @@ carries the structure. The generator's reading:
   references are checked only within that context, and
   external citations are recorded as the reprinted
   instrument's citations from that site. The corpus does not
-  split a host instrument into two instruments.
+  split a host instrument into two instruments. The
+  reprint's own articles are indexed in the schedule
+  context (reader-feedback fix, Dec 9, 2026): conventions
+  print their articles as heading blocks ("«Article 7»"),
+  and such a heading inside a schedule context opens a
+  section with the article's number in that context, so
+  citations inside the reprint resolve against the
+  reprint's articles.
 - T5. Related-provisions blocks: the Ontario source has
   none. A full enumeration of block classes across the
   corpus (401 classes) and a heading search found no
@@ -171,13 +201,32 @@ carries the structure. The generator's reading:
   never merged into the front matter.
 - R3. A bare citation ("section 12", "subsection 5 (2)",
   "article 12", "paragraphe 5 (2)") is an internal reference
-  to the same instrument, in the same context (body or the
-  same schedule). A citation that names a schedule ("section
-  5 of Schedule 2") targets that schedule's context. A
-  citation to a schedule or part as a whole, with no section
-  number, is not extracted. Clause-form citations that carry
-  their section number directly ("clause 5 (1) (b)") are
-  internal references to that section.
+  to the same instrument. It resolves against the citing
+  section's own context first (body or the same schedule);
+  if the label is absent there but present in another
+  context of the same instrument, it resolves against that
+  context, the body first and then contexts in document
+  order. It faults only when no context of the instrument
+  carries the label. A citation that names a schedule
+  ("section 5 of Schedule 2") targets that schedule's
+  context, and only that context. A citation to a schedule
+  or part as a whole, with no section number, is not
+  extracted. Clause-form citations that carry their section
+  number directly ("clause 5 (1) (b)") are internal
+  references to that section.
+  Restated Dec 9, 2026, on the reader-feedback review's
+  evidence: 1,190 of the 12,178 internal fault rows (9.8
+  percent) had their target present in the same instrument
+  under another context, because schedules cite the body's
+  sections in bare form ("section 218 of this Act" from
+  Schedule 1 of the Education Act) and the body cites
+  schedules'. The original same-context-only reading made
+  those self-citations faults. The wider reading is what
+  the drafting does; the check in the generator
+  (`resolve_pair`) and the position spelled into the Lean
+  triples ("ctx:label" for a cross-context target) both
+  implement it, so the kernel proof covers the restated
+  rule, not the old one.
 - R4. In a regulation, "section N of the Act" / "article N de
   la Loi" with no name cites the enabling Act named in the
   catalogue (assumption A2). In a statute, the same words cite
@@ -238,6 +287,49 @@ carries the structure. The generator's reading:
 - R8. Labels are compared as exact strings after whitespace
   normalization. "12.1" and "12.10" are different sections;
   no numeric comparison is done.
+- R9. Name scope across lists and lead-ins (reader-feedback
+  fix, Dec 9, 2026). An instrument name that leads or
+  trails a citation list governs every citation in the
+  list: a trailing name after a list of sections or of
+  subsections with their designators ("subsections 123
+  (1), 128 (7) and 151 (2) of the «Highway Traffic Act»")
+  makes every number in the list a citation of the named
+  instrument, and a lead-in that names an instrument or a
+  defined name once ("the following provisions of the
+  grant regulation: ...") governs the bare list items
+  after it. Inside a governed lead-in region, a number the
+  citing instrument itself carries stays internal, and a
+  citation that names another instrument in its own words
+  ("sections 46 and 86.1 of the Act") is not governed.
+  Range forms ("sections 42 to 45 of the Act" in a
+  regulation) are citations of the enabling Act under R4,
+  one reference per number in the range.
+- R10. Defined and short names (reader-feedback fix,
+  Dec 9, 2026). Where the citing instrument's own text
+  defines a short name as another instrument ("“grant
+  regulation” means Ontario Regulation 195/15"; "“A.D.E.
+  regulation” means Ontario Regulation 197/15"), citations
+  of that name are citations of the instrument it names,
+  recorded external in the by-number form. A fixed list of
+  generic short names is likewise recorded external under
+  the name as written: "the Code" and "du Code", "the
+  General Regulation", "the Federal Regulation", the year
+  regulations ("the 2017 Regulation"), "the old Act", "the
+  former Act", "the Agreement", "ce règlement" and kin.
+  These names name another instrument or a document, never
+  the citing instrument's own sections.
+- R11. Cited-document class (reader-feedback fix, Dec 9,
+  2026). Documents that are not legislation (zoning
+  by-laws, Ministry publications, the Rules of Civil
+  Procedure, and any document an instrument defines by
+  title, such as the Treasury Board Compensation
+  Directive) are cited documents: a citation of their
+  provisions is recorded as an external-class record under
+  the document's name as written, never as an internal
+  reference. A citation tied to the document's own parts
+  ("Sections 1, 2 and 3 of Appendix A" of the Directive)
+  belongs to the document even when the citing instrument
+  carries the same numbers itself.
 
 ## What is excluded, and why
 
@@ -262,7 +354,14 @@ carries the structure. The generator's reading:
   combined-label pair record), all passing on the final
   generator. The pair record's expected English/French
   divergence for statute/90e02 is zero, and the generator
-  reproduces it exactly.
+  reproduces it exactly. The reader-feedback fix classes
+  (R9 to R11, R3 as restated, B7, T4) carry their own
+  scoped corpus in `golden/fix-classes/` (eight cases,
+  including the two controls: a genuine internal citation
+  in O. Reg. 485/16 s. 5, and the EPA s. 179 (2) canary,
+  whose citations to repealed s. 178 must stay internal
+  faults). The same checker command runs both corpora and
+  compares the scoped cases at their named sites.
 - Model audit: two audits, recorded in MODEL-AUDIT.md
   (findings F1 to F13 against the first generator, with the
   disposition of each) and MODEL-AUDIT-2.md (the four federal

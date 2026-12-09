@@ -408,6 +408,21 @@ divergences) are materially affected.
   about 84 percent of the 12,178 internal fault rows. See
   VERIFICATION.md, "Reader feedback correction, Dec 9,
   2026".
+  Fix recorded Dec 9, 2026 (generator fix run): this class
+  is fixed in the generator, in the review's class shares.
+  Name scope across lists and lead-ins (about 56 percent of
+  fault rows) is MODEL R9; defined and short names (about
+  16 percent) are MODEL R10; cited documents (about 11
+  percent) are the cited-document class, MODEL R11; and the
+  missed-target classes (about 14 percent) are the R3
+  restatement, the code intermediate levels (B7), the
+  labelled-subsection sections (B7), and the reprinted
+  articles index (T4). The scoped golden corpus for the
+  fix is in golden/fix-classes/ (8 cases, all passing,
+  including the two controls). The corpus was regenerated
+  and every shard rebuilt; the new fault-list composition
+  was measured directly on the new list (VERIFICATION.md,
+  "Reader-feedback fix, Dec 9, 2026").
 - Anaphoric citations: confirmed at scale; "that Act" (941)
   and "cette loi" (885) are the two largest external-fault
   targets, recorded as written per MODEL R6.
