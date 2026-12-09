@@ -255,3 +255,62 @@ generated file changed.
   impugned. The full verdict is filed outside this repo
   at ~/workspace/neon-judge-ontario-alberta-2026-12-09.md
   in the program workspace.
+
+## Reader feedback correction, Dec 9, 2026
+
+- The feedback: a reader with earlier experience of the
+  Ontario corpus sampled 760 rows of results/faults-internal.csv
+  against e-Laws and reported that most internal fault rows
+  are extractor edge cases, not references to missing
+  sections: citations of another instrument read as internal
+  (the instrument named after a list of sections, named once
+  in a lead-in, or named by a short or defined name), citations
+  of documents that are not legislation, and sections that
+  exist but sit outside the citing context or below the level
+  the index carries. The reader also named the inverse
+  problem: a citation of another instrument read as internal
+  passes the internal check when the citing instrument carries
+  the same section number, and the real citation is then never
+  checked as external. The reader put genuine dangling
+  references at about 0.4 percent of the list and named two:
+  the Environmental Protection Act, s. 179 (2), citing
+  s. 178, repealed in 2001; and the Social Contract Act, 1993,
+  s. 49 (1) (f), citing ss. 42 to 45, which the consolidation
+  no longer carries.
+- The review: the project checked the feedback with its own
+  seeded samples (200 internal fault rows, seed 20261209;
+  100 resolved internal citations, seed 20261211), each row
+  read against the citing text in the cached source. The
+  review confirmed the feedback in substance. Of the fault
+  sample, as estimates: about 84 percent are citations of
+  another instrument or document read as internal; about 14
+  percent point at sections present in the same instrument
+  but missed by the index or the context rule (self-citations
+  across contexts alone are 1,190 of the 12,178 rows); about
+  0.5 percent, roughly 60 rows, are genuine. Both named
+  defects verified verbatim against the cached source. For
+  the inverse problem, about 1,600 resolved internal
+  citations carry an instrument name attached to the citation
+  in the recorded text and look misresolved on sampling, and
+  about 1,400 of those have no external record beside them;
+  that is a floor, and the true total is larger by an amount
+  the method cannot bound.
+- The corrections: the README Results section no longer
+  extends the 97.0 percent overall extraction precision to
+  the fault lists, and its account of the internal list now
+  states the composition above, names the two verified
+  defects, credits the reader, and states that 12,178 counts
+  unresolved extracted citations. The README Limits section
+  now records the inverse problem with its floor. MODEL-AUDIT.md
+  now carries the size estimate beside the list-context
+  citation class it already disclosed.
+- What stands: the verifier's claims in this file stand as
+  written. The fault lists were reproduced row for row from
+  the cached records, and the Lean theorems prove the lists
+  exact for the extracted references. What changed is the
+  README's account of what the internal list contains. No
+  published number, fault list, or generated file changed in
+  this correction. A generator fix for the classes above is
+  planned; when it lands, the references will be extracted
+  again and every list recounted, and that recount will be
+  recorded here.

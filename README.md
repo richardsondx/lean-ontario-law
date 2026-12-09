@@ -126,21 +126,46 @@ at a time.
 Faults the kernel-proved checks found, both languages combined.
 Read the extraction note before quoting any of these numbers:
 the theorems are exact for the extracted references, and the
-extraction is 97.0 percent precise on a hand-judged sample, so
-each fault list carries roughly that rate of extraction noise,
-in the classes named below.
+extraction is 97.0 percent precise on a hand-judged sample.
+That figure is precision over all extracted references. It is
+not the noise rate inside any one fault list: a wrong
+extraction is far more likely to fail to resolve than to land
+on a real section, so false positives concentrate in the
+fault lists. The internal list's makeup was checked directly
+after publication, and the estimate is stated with its count
+below.
 
 - Internal references pointing nowhere: 12,178
   (English 6,420, French 5,758; regulations 8,779, statutes
-  3,399). Known noise classes inside this count, all visible in
-  the sample: citations to another instrument named only
-  generically ("the General Regulation", "du Code"), citations
-  in a reprinted schedule's own table of contents, and the
-  articles of treaties and conventions reproduced in schedules
-  cited from the host Act's body. The rest are what they appear
-  to be: references to sections the current consolidation no
-  longer carries, most often because the section was repealed
-  or renumbered.
+  3,399). This counts extracted internal references that
+  failed to resolve. What the list is made of was corrected
+  after publication. A reader with earlier experience of the
+  Ontario corpus sampled 760 rows against e-Laws and reported
+  that most rows are not references to missing sections at
+  all. The project's own review, a seeded random sample of
+  200 rows read against the citing text, confirmed that
+  report in substance. On that sample, as estimates: about
+  84 percent of the rows are citations of another instrument
+  or document read as internal (the instrument named after a
+  list of sections, named once in a lead-in, or named by a
+  short or defined name such as "the General Regulation" or
+  "du Code", and documents that are not legislation, such as
+  zoning by-laws and Ministry publications); about 14
+  percent point at sections that are present in the same
+  instrument but sit outside the citing context or below the
+  level the index carries (self-citations across contexts
+  alone account for 1,190 rows of the 12,178); and about 0.5
+  percent, roughly 60 rows, are genuine: references to
+  sections the current consolidation no longer carries. Two
+  verified examples: the Environmental Protection Act,
+  s. 179 (2), still carves out s. 178, which was repealed in
+  2001; and the Social Contract Act, 1993, s. 49 (1) (f),
+  which cites ss. 42 to 45, none of which the consolidation
+  still carries. A generator fix for the classes above is
+  planned; when it lands, the references will be extracted
+  again and every list recounted. Until then, quote 12,178
+  as unresolved extracted citations, not as defects in the
+  law.
 - External references not resolving: 12,566 (English 6,208,
   French 6,358). Every one is in the single class "named
   instrument not in the Ontario index". Most are not errors in
@@ -336,6 +361,19 @@ check at `tools/check-golden.py`.
   not check whether the cited section exists inside the named
   instrument. A citation to a section the named Act does not
   have passes this check.
+- The misreading behind most internal faults also runs in
+  the other direction, silently. A citation of another
+  instrument read as internal passes the internal check
+  whenever the citing instrument happens to carry the same
+  section number, and the real citation is then never
+  checked as external. A floor can be measured: about 1,600
+  of the resolved internal citations carry an instrument
+  name attached to the citation in the recorded text and look
+  misresolved on sampling, and about 1,400 of those have no
+  external record beside them. Citations whose name sits
+  outside the recorded text cannot be counted this way, so
+  the true total is larger than the floor by an amount this
+  method cannot bound.
 - Table text carries no structure. References inside tables
   are extracted as their own class (18,685, listed in
   results/table-refs.csv) and are not checked in Lean and not

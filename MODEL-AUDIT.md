@@ -400,7 +400,14 @@ divergences) are materially affected.
   citation): confirmed, e.g. regulation/901029's "Section 13,
   subsection 1" references into the Surveys Act framework, and
   statute/07t11's definition-section references. These are
-  extraction limits as disclosed, not new defects.
+  extraction limits as disclosed, not new defects. Size,
+  measured Dec 9, 2026 by the reader-feedback review (seeded
+  sample of 200 internal fault rows): citations of another
+  instrument or document read as internal, this class and
+  its lead-in, defined-name, and cited-document kin, make up
+  about 84 percent of the 12,178 internal fault rows. See
+  VERIFICATION.md, "Reader feedback correction, Dec 9,
+  2026".
 - Anaphoric citations: confirmed at scale; "that Act" (941)
   and "cette loi" (885) are the two largest external-fault
   targets, recorded as written per MODEL R6.
