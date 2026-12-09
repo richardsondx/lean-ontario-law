@@ -1,0 +1,94 @@
+{
+ "caseClass": "2. Lead-in naming the instrument once, bare list items after it",
+ "scope": "Scoped to the two lead-in lists named in citingProvision: the references array lists exactly the records those two lists must produce, and no other records at body:3 are asserted by this case.",
+ "group": "en-regulations",
+ "alias": "regulation/160216",
+ "instrument": "Ontario Regulation 216/16, Calculation of Fees for Pupils for the 2016-2017 School Board Fiscal Year (under the Education Act)",
+ "sourceDocument": "src-data/docs/en/160216.json",
+ "citingProvision": "s. 3 (3), paragraph 8, and s. 3 (4), paragraph 8 (both sited body:3)",
+ "verbatimText": "8. Determine an amount on account of the remote and rural allocation for elementary school pupils by totalling the amounts, if any, determined under the following provisions of the grant regulation: i. Subparagraph 1 iii of subsection 34 (2). ii. Subparagraph 2 iv of subsection 34 (2). iii. Subparagraph 3 iv of subsection 34 (2). iv. Clause 34 (3) (a). v. Clause 34 (3) (b). vi. Paragraph 1 of subsection 34 (4). vii. Paragraph 2 of subsection 34 (4). viii. Paragraph 1 of subsection 34 (7). [second list, s. 3 (4), for secondary school pupils:] i. Subparagraph 1 vi of subsection 34 (2). ii. Subparagraph 2 vii of subsection 34 (2). iii. Subparagraph 3 vii of subsection 34 (2). iv. Clause 34 (3) (c). v. Clause 34 (3) (d). vi. Paragraph 3 of subsection 34 (4). vii. Paragraph 4 of subsection 34 (4). viii. Paragraph 2 of subsection 34 (7).",
+ "sections": [],
+ "references": [
+  {
+   "site": "body:3",
+   "kind": "external",
+   "name": "Ontario Regulation 215/16"
+  },
+  {
+   "site": "body:3",
+   "kind": "external",
+   "name": "Ontario Regulation 215/16"
+  },
+  {
+   "site": "body:3",
+   "kind": "external",
+   "name": "Ontario Regulation 215/16"
+  },
+  {
+   "site": "body:3",
+   "kind": "external",
+   "name": "Ontario Regulation 215/16"
+  },
+  {
+   "site": "body:3",
+   "kind": "external",
+   "name": "Ontario Regulation 215/16"
+  },
+  {
+   "site": "body:3",
+   "kind": "external",
+   "name": "Ontario Regulation 215/16"
+  },
+  {
+   "site": "body:3",
+   "kind": "external",
+   "name": "Ontario Regulation 215/16"
+  },
+  {
+   "site": "body:3",
+   "kind": "external",
+   "name": "Ontario Regulation 215/16"
+  },
+  {
+   "site": "body:3",
+   "kind": "external",
+   "name": "Ontario Regulation 215/16"
+  },
+  {
+   "site": "body:3",
+   "kind": "external",
+   "name": "Ontario Regulation 215/16"
+  },
+  {
+   "site": "body:3",
+   "kind": "external",
+   "name": "Ontario Regulation 215/16"
+  },
+  {
+   "site": "body:3",
+   "kind": "external",
+   "name": "Ontario Regulation 215/16"
+  },
+  {
+   "site": "body:3",
+   "kind": "external",
+   "name": "Ontario Regulation 215/16"
+  },
+  {
+   "site": "body:3",
+   "kind": "external",
+   "name": "Ontario Regulation 215/16"
+  },
+  {
+   "site": "body:3",
+   "kind": "external",
+   "name": "Ontario Regulation 215/16"
+  },
+  {
+   "site": "body:3",
+   "kind": "external",
+   "name": "Ontario Regulation 215/16"
+  }
+ ],
+ "notes": "Hand-written from the raw cached e-Laws HTML. Twin of the O. Reg. 196/15 case: s. 1 of this Regulation defines 'grant regulation' as Ontario Regulation 215/16 (Grants for Student Needs - Legislative Grants for the 2016-2017 School Board Fiscal Year), so the expected external name is that regulation in by-number form. Eight items per list, two lists, every item a provision of s. 34 of the grant regulation: 16 external records, no internal record with target 34 at body:3 from these lists. The review's third instance, O. Reg. 419/14 s. 3, could not be written: no document for O. Reg. 419/14 (regulation/140419) exists in the cached source in src-data/docs or in src-data/catalogue.json, so there was no raw source to write it from. Sections array left empty: s. 3 of this Regulation was not hand-counted for this scoped case, and an unverified count is worse than none."
+}

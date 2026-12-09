@@ -265,6 +265,17 @@ def is_revoked_sched(classes, text):
     return (any(c.lower().startswith("schedulerevoked") for c in classes)
             or bool(SCHED_REVOKED.match(text)))
 
+ARTICLE_HEAD = {
+    "en": re.compile(r"^\s*[«\"]?\s*Article\s+(\d+(?:\.\d+)*)\s*[»\"]?\s*\.?\s*$"),
+    "fr": re.compile(r"^\s*[«\"]?\s*Article\s+(Premier|1er|\d+(?:\.\d+)*)\s*[»\"]?\s*\.?\s*$"),
+}
+# A subdivision block that carries its own section label
+# ("5. (1) For each geographic area ..." classed subsection-e,
+# O. Reg. 135/98 s. 5): the section's opening block was classed
+# as a subdivision, so without this the section never opens and
+# its neighbours' citations to it fault (fix class 3c).
+SUB_SEC_OPEN = re.compile(r"^\s*(\d+(?:\.\d+)*[A-Z]?)\.\s*\(\d+\)\s")
+
 def parse_doc(doc, lang):
     p = BlockParser()
     p.feed(doc.get("content") or "")
@@ -403,6 +414,15 @@ def parse_doc(doc, lang):
                 cur["label"] = canon_label(lab)
             continue
         kind = next((SUB_KINDS[c] for c in classes if c in SUB_KINDS), None)
+        if kind == "ss":
+            # A subsection block carrying a new section label
+            # opens that section (fix class 3c, above).
+            om = SUB_SEC_OPEN.match(b["text"])
+            if om and (cur is None or om.group(1) != cur["label"]):
+                flush_orphan()
+                cur = {"ctx": ctx, "label": om.group(1),
+                       "subs": [], "text": []}
+                sections.append(cur)
         if kind is not None and kind != "def":
             # A definition printed in running text (MODEL R7):
             # the term joins the instrument's defined terms,
@@ -446,6 +466,24 @@ def parse_doc(doc, lang):
                 cur["subs"].append(f"{kind}:{slab}")
             cur["text"].append(b["text"])
             continue
+        # Articles of a reprinted instrument inside a schedule
+        # (MODEL T4, fix class 3d): conventions reprinted in
+        # schedules print their articles as heading blocks
+        # ("«Article 7»", class heading3), which have no section
+        # identity under the block rules until now. Inside a
+        # schedule context such a heading opens a section with
+        # the article's number in that context, so citations to
+        # the reprint's articles resolve within the schedule.
+        if ctx != "body" and any(c.startswith("heading") for c in classes):
+            am = ARTICLE_HEAD[lang].match(b["text"])
+            if am:
+                flush_orphan()
+                lab = am.group(1)
+                if lab in ("Premier", "1er"):
+                    lab = "1"
+                cur = {"ctx": ctx, "label": lab, "subs": [], "text": []}
+                sections.append(cur)
+                continue
         # headings: schedule switch; everything else is running text.
         # A block classed "schedule" switches at any length (model
         # audit F4b: long convention titles ran past the 90-char
@@ -467,6 +505,29 @@ def parse_doc(doc, lang):
         else:
             orphan_buf.append(b["text"])
     flush_orphan()
+    # Code-style instruments (Fire Code, Building Code; fix
+    # class 3b): their hierarchy has an intermediate "Section"
+    # level (Section 5.3, Section 7.2) above the numbered
+    # provisions the index carries (5.3.1.1 and kin), and the
+    # codes cite that level by number. For a label with four or
+    # more dotted components, every proper prefix with two or
+    # more components is added as a label-only section in the
+    # same context, so a citation of the intermediate level
+    # resolves. Ordinary dotted labels (three components or
+    # fewer, the common decimal-section form) are untouched.
+    have = {(s["ctx"], s["label"]) for s in sections}
+    widened = []
+    for s in sections:
+        widened.append(s)
+        parts = s["label"].split(".")
+        if len(parts) >= 4 and all(p.isdigit() for p in parts):
+            for k in range(2, len(parts)):
+                pre = ".".join(parts[:k])
+                if (s["ctx"], pre) not in have:
+                    have.add((s["ctx"], pre))
+                    widened.append({"ctx": s["ctx"], "label": pre,
+                                    "subs": [], "text": []})
+    sections = widened
     for s in sections:
         s["text"] = " ".join(s["text"])
     return {"sections": sections, "defs": defs, "schedmap": schedmap,
@@ -720,6 +781,121 @@ EXT_FEDERAL = {
     "fr": re.compile(r"(?:[Aa]rticles?|[Pp]aragraphes?)\s+" + NUM + r"(?:\s*\([^)]*\))?\s+de\s+la\s+(loi\s+fédérale)\b"),
 }
 
+# ---- Reader-feedback fix classes (Dec 9, 2026 review) ----
+# Class 1: an instrument name that leads or trails a citation
+# list governs every citation in the list. Class 2: short and
+# defined names resolve per citing instrument. Class 4:
+# non-legislative documents are cited-document records
+# (external class, name as written), never internal.
+
+PROVWORD = r"(?:[Ss]ections?|[Ss]ubsections?|[Cc]lauses?|[Pp]aragraphs?|[Ss]ubparagraphs?)"
+PROVWORD_FR = r"(?:[Aa]rticles?|[Pp]aragraphes?|[Aa]linéas?|[Dd]ispositions?)"
+# A provision list: a number with its bracketed subdivision
+# designators, then comma/and/or continuations of the same.
+PROVLIST = (NUM + r"(?:\s*\([^)]*\))?"
+            r"(?:\s*(?:,|and|or)\s+(?:" + PROVWORD + r"\s+)?" + NUM +
+            r"(?:\s*\([^)]*\))?)*"
+            r"(?:\s*(?:,|and|or)\s*\([^)]*\))*")
+PROVLIST_FR = (NUM + r"(?:\s*\([^)]*\))?"
+               r"(?:\s*(?:,|et|ou)\s+(?:" + PROVWORD_FR + r"\s+)?" + NUM +
+               r"(?:\s*\([^)]*\))?)*"
+               r"(?:\s*(?:,|et|ou)\s*\([^)]*\))*")
+
+def list_numbers(span):
+    """The provision numbers named in a list span, one per
+    provision mention. A bracketed number token ("(2)") is a
+    subdivision designator of the number before it, not a
+    provision of its own, so bracket tokens are skipped; a
+    plain number inside running parentheses ("subsection 1
+    (3)" quoted inside a parenthetical) is a mention and
+    counts."""
+    out = []
+    for m in re.finditer(r"\(\s*\d+(?:\.\d+)*\s*\)|" + NUM, span):
+        if m.group(0).startswith("("):
+            continue
+        out.append(m.group(0))
+    return out
+
+# Subsection lists trailing a marked or plain instrument name
+# ("subsections 123 (1), 128 (7) and 151 (2) of the «Highway
+# Traffic Act»"): the current EXT_SUB_MARKED allows at most
+# one continuation number, so the list form fell through to
+# the internal patterns (fix class 1).
+EXT_SUBLIST_MARKED = {
+    "en": re.compile(PROVWORD + r"\s+(" + PROVLIST + r")\s+of\s+the\s+«([^»]{3,140})»"),
+    "fr": re.compile(PROVWORD_FR + r"\s+(" + PROVLIST_FR + r")\s+(?:de\s+la|du|des)\s+«([^»]{3,140})»"),
+}
+EXT_SUBLIST_PLAIN = {
+    "en": re.compile(PROVWORD + r"\s+(" + PROVLIST + r")\s+of\s+the\s+([A-Z][A-Za-zÀ-ÿ'’\- ]{2,70}?(?:Act|Code|Charter|Constitution|Convention|Treaty))(?=[\s,.;:)»]|$)"),
+    "fr": re.compile(PROVWORD_FR + r"\s+(" + PROVLIST_FR + r")\s+(?:de\s+la|du|des)\s+([A-ZÀ-Þ][A-Za-zÀ-ÿ'’\- ]{2,70}?(?:Loi|Code|Charte|Constitution))(?=[\s,.;:)»]|$)"),
+}
+# Short and generic names (fix class 2): names the review
+# confirmed, recorded external under the name as written.
+GENERIC_NAMES_EN = (r"(?:grant\s+regulation|general\s+regulation|"
+                    r"federal\s+regulation|former\s+Act|old\s+Act|"
+                    r"predecessor\s+regulation|former\s+regulation|"
+                    r"\d{4}\s+[Rr]egulation|Code|Agreement)")
+GENERIC_NAMES_FR = (r"(?:règlement\s+sur\s+les\s+subventions|"
+                    r"règlement\s+général|règlement\s+fédéral|"
+                    r"ancienne\s+loi|ancien\s+règlement|"
+                    r"règlement\s+antérieur|Code|Accord)")
+EXT_GENERIC_LIST = {
+    "en": re.compile(PROVWORD + r"\s+(" + PROVLIST + r")\s+of\s+the\s+(" + GENERIC_NAMES_EN + r")\b"),
+    "fr": re.compile(PROVWORD_FR + r"\s+(" + PROVLIST_FR + r")\s+(?:du|de\s+la|de\s+l'|des)\s+(" + GENERIC_NAMES_FR + r")\b"),
+}
+# Cited documents that are not legislation (fix class 4):
+# zoning by-laws, Ministry publications, and the Rules of
+# Civil Procedure, cited by provision number. Recorded
+# external under the document name as written.
+EXT_DOC = {
+    "en": re.compile(PROVWORD + r"\s+(" + PROVLIST + r")\s+of\s+the\s+((?:Zoning\s+)?By-law|Ministry\s+publication|Rules\s+of\s+Civil\s+Procedure)\b"),
+    "fr": re.compile(PROVWORD_FR + r"\s+(" + PROVLIST_FR + r")\s+(?:du|de\s+la|des)\s+(règlement\s+de\s+zonage|Règles\s+de\s+procédure\s+civile)\b"),
+}
+EXT_DOC_RULE = {
+    "en": re.compile(r"(?<![A-Za-z])Rules?\s+" + NUM + r"(?:\s*\([^)]*\))?\s+of\s+the\s+(Rules\s+of\s+Civil\s+Procedure)\b"),
+    "fr": re.compile(r"(?<![A-Za-z])Règles?\s+" + NUM + r"(?:\s*\([^)]*\))?\s+des\s+(Règles\s+de\s+procédure\s+civile)\b"),
+}
+# Ranges in list form ("sections 42 to 45 of the Act" in a
+# regulation; MODEL R4 already classes these external, only
+# the range form escaped the NUMLIST patterns).
+EXT_ENABLING_RANGE = {
+    "en": re.compile(r"(?<![A-Za-z])[Ss]ections?\s+(\d+)\s+to\s+(\d+)\s+of\s+the\s+Act\b"),
+    "fr": re.compile(r"[Aa]rticles?\s+(\d+)\s+à\s+(\d+)\s+de\s+la\s+Loi\b(?!\s+(?:sur|de|d'))"),
+}
+INT_RANGE = {
+    "en": re.compile(r"(?<![A-Za-z])[Ss]ections?\s+(\d+)\s+to\s+(\d+)\b(?!\s+of\b)"),
+    "fr": re.compile(r"[Aa]rticles?\s+(\d+)\s+à\s+(\d+)\b(?!\s+(?:de|du|des)\b)"),
+}
+
+DEF_NAME_REG = {
+    "en": re.compile(r"[“\"]([^”\"]{1,80})[”\"]\s+means\s+(?:the\s+)?Ontario\s+Regulation\s+(\d+/\d+)"),
+    "fr": re.compile(r"[«\"]([^»\"]{1,80})[»\"]\s+(?:s'entend\s+du|désigne\s+le)\s+Règlement\s+de\s+l'Ontario\s+(\d+/\d+)"),
+}
+DEF_NAME_DOC = {
+    "en": re.compile(r"[“\"]([^”\"]{1,80})[”\"]\s+means\s+the\s+document\s+titled\s+[“\"]([^”\"]{1,140})[”\"]"),
+    "fr": re.compile(r"[«\"]([^»\"]{1,80})[»\"]\s+(?:s'entend\s+du|désigne\s+le)\s+document\s+intitulé\s+[«\"]([^»\"]{1,140})[»\"]"),
+}
+
+def defined_names(texts, lang):
+    """Short names the citing instrument itself defines as
+    another instrument or as a non-legislative document
+    (fix class 2). Returns {term_lower: (external_name,
+    is_document)}: "“grant regulation” means Ontario
+    Regulation 195/15" gives ("Ontario Regulation 195/15",
+    False); "“Compensation Directive” means the document
+    titled ..." gives ("Compensation Directive", True)."""
+    out = {}
+    for text in texts:
+        for m in DEF_NAME_REG[lang].finditer(text):
+            term = " ".join(m.group(1).split()).strip(" ,;")
+            nm = ("Ontario Regulation " if lang == "en"
+                  else "Règlement de l'Ontario ") + m.group(2)
+            out.setdefault(term.lower(), (nm, False))
+        for m in DEF_NAME_DOC[lang].finditer(text):
+            term = " ".join(m.group(1).split()).strip(" ,;")
+            out.setdefault(term.lower(), (term, True))
+    return out
+
 def extract_refs(rec, lang, name_index, units=None):
     """name_index: {"exact": {normalized name: alias},
                     "tokens": {token tuple: alias}} for one language.
@@ -730,6 +906,7 @@ def extract_refs(rec, lang, name_index, units=None):
     class, which is counted separately and never enters the
     Lean data."""
     internal, external, defrefs, cites = [], [], [], []
+    main_units = units is None
 
     def site_of(s):
         return f"{s['ctx']}:{s['label']}" if s["label"] else "frontmatter"
@@ -742,6 +919,13 @@ def extract_refs(rec, lang, name_index, units=None):
         # sited by its context alone
         for octx, otext in rec.get("orphans") or []:
             units.append((octx, otext))
+    # Defined short names of this instrument (fix class 2) and
+    # the set of section labels it carries in any context
+    # (used by the lead-in and document-scope passes: a number
+    # the instrument itself carries stays internal).
+    defnames = (defined_names([t for _s, t in units], lang)
+                if main_units else {})
+    labels_any = {s["label"] for s in rec.get("sections") or []}
     for site, text in units:
         if not text:
             continue
@@ -777,6 +961,134 @@ def extract_refs(rec, lang, name_index, units=None):
                                   "name": nm.strip(), "resolved": False,
                                   "context": text[max(0, m.start()-90):m.end()+40]})
                 spans.append((m.start(), m.end()))
+        # --- reader-feedback fix passes (classes 1, 2, 4) ---
+        def claim_ext(m, numbers, nm, resolved=False, alias=None):
+            for tgt in numbers:
+                external.append([site, alias if alias else nm])
+                cites.append({"site": site, "kind": "external", "target": tgt,
+                              "name": nm, "resolved": resolved,
+                              "context": text[max(0, m.start()-90):m.end()+40]})
+            spans.append((m.start(), m.end()))
+        # (a) citations naming a defined short name of this
+        # instrument ("section 14 of the A.D.E. regulation")
+        for term, (ext_name, _is_doc) in sorted(
+                defnames.items(), key=lambda kv: -len(kv[0])):
+            if lang == "en":
+                dpat = re.compile(PROVWORD + r"\s+(" + PROVLIST +
+                                  r")\s+of\s+the\s+(?i:" + re.escape(term) + r")\b")
+            else:
+                dpat = re.compile(PROVWORD_FR + r"\s+(" + PROVLIST_FR +
+                                  r")\s+(?:du|de\s+la|de\s+l'|des)\s+(?i:" +
+                                  re.escape(term) + r")\b")
+            for m in dpat.finditer(text):
+                if any(m.start() < b and a < m.end() for a, b in spans):
+                    continue
+                claim_ext(m, list_numbers(m.group(1)), ext_name)
+        # (b) trailing-name subsection lists, generic short
+        # names, and cited documents
+        for pat in (EXT_SUBLIST_MARKED[lang], EXT_SUBLIST_PLAIN[lang],
+                    EXT_GENERIC_LIST[lang], EXT_DOC[lang]):
+            for m in pat.finditer(text):
+                if any(m.start() < b and a < m.end() for a, b in spans):
+                    continue
+                nm = m.group(m.lastindex).strip()
+                if pat in (EXT_SUBLIST_MARKED[lang], EXT_SUBLIST_PLAIN[lang]):
+                    alias = resolve_name(name_index, nm)
+                    claim_ext(m, list_numbers(m.group(1)), nm,
+                              resolved=bool(alias), alias=alias)
+                else:
+                    claim_ext(m, list_numbers(m.group(1)), nm)
+        for m in EXT_DOC_RULE[lang].finditer(text):
+            if any(m.start() < b and a < m.end() for a, b in spans):
+                continue
+            claim_ext(m, [m.group(1)], m.group(2).strip())
+        # (c) cited-document part forms ("Sections 1, 2 and 3
+        # of Appendix A" of a defined document): the numbers
+        # belong to the document's own parts, not to this
+        # instrument, even when the instrument carries the
+        # same numbers itself
+        for term, (ext_name, is_doc) in defnames.items():
+            if not is_doc or term not in text.lower():
+                continue
+            ppat = re.compile(PROVWORD + r"\s+" + NUM +
+                              r"(?:[^.]{0,80}?)\s+of\s+(?:Appendix\s+[A-Z]|Part\s+(?:[IVX]+|\d+))\b")
+            for m in ppat.finditer(text):
+                if any(m.start() < b and a < m.end() for a, b in spans):
+                    continue
+                claim_ext(m, list_numbers(m.group(0)), ext_name)
+        # (d) lead-in scope (class 1): a lead-in naming a
+        # defined name governs the bare list items after it.
+        # A number the citing instrument itself carries stays
+        # internal (it is recorded internal here, on the spot);
+        # any other number in the governed region belongs to
+        # the named instrument or document.
+        for term, (ext_name, _is_doc) in defnames.items():
+            if lang == "en":
+                lpat = re.compile(r"following\s+provisions\s+of\s+the\s+(?i:" +
+                                  re.escape(term) + r")\b[^:]{0,200}:")
+            else:
+                lpat = re.compile(r"dispositions\s+suivantes\s+(?:du|de\s+la|de\s+l')\s+(?i:" +
+                                  re.escape(term) + r")\b[^:]{0,200}:")
+            for lm in lpat.finditer(text):
+                rstart = lm.end()
+                region = text[rstart:rstart + 6000]
+                rnums = []
+                rspans = []
+                for pat in (SUBLIST_SPAN[lang], SECLIST_SPAN[lang],
+                            INT_SUB[lang], INT_BARE[lang], INT_CLAUSE[lang]):
+                    for m in pat.finditer(region):
+                        a, b = rstart + m.start(), rstart + m.end()
+                        if any(a < bb and aa < b for aa, bb in spans):
+                            continue
+                        if any(a < bb and aa < b for aa, bb in rspans):
+                            continue
+                        if pat in (SUBLIST_SPAN[lang], SECLIST_SPAN[lang]):
+                            nums = list_numbers(m.group(0))
+                        else:
+                            nums = [m.group(1)]
+                        if len(nums) < 1:
+                            continue
+                        # A citation in the region that names
+                        # another instrument in its own words
+                        # ("sections 46 and 86.1 of the Act")
+                        # is not governed by the lead-in: the
+                        # enabling and named-instrument passes
+                        # own it.
+                        tail = region[m.end():m.end() + 60]
+                        # strip bracket contents and list
+                        # continuations the match stopped inside
+                        # ("subsection 86.1 (" -> "9) of the Act";
+                        # "sections 46" -> "and 86.1 of the Act")
+                        for _ in range(3):
+                            stripped = re.sub(
+                                r"^\s*(?:\([^)]*\)|\d+(?:\.\d+)*\)|"
+                                r"(?:,|and|or|et|ou)\s+\d+(?:\.\d+)*)\s*",
+                                "", tail)
+                            if stripped == tail:
+                                break
+                            tail = stripped
+                        if re.match(r"\s*(?:of\s+the\s+Act\b|of\s+the\s+«|"
+                                    r"of\s+this\s+|de\s+la\s+Loi\b|"
+                                    r"du\s+«|de\s+la\s+«)", tail):
+                            continue
+                        rspans.append((a, b))
+                        for num in nums:
+                            rnums.append((a, b, num))
+                for a, b, num in rnums:
+                    class FakeM:
+                        def __init__(s, a, b): s._a, s._b = a, b
+                        def start(s): return s._a
+                        def end(s): return s._b
+                    fm = FakeM(a, b)
+                    if num in labels_any:
+                        internal.append([site, num])
+                        cites.append({"site": site, "kind": "internal",
+                                      "target": num, "name": "",
+                                      "resolved": None,
+                                      "context": text[max(0, a-90):b+40]})
+                        spans.append((a, b))
+                    else:
+                        claim_ext(fm, [num], ext_name)
         if rec.get("_isreg"):
             # enabling-Act subsection lists with numbered
             # continuations ("subsection 346 (2), 349 (6) or
@@ -795,6 +1107,21 @@ def extract_refs(rec, lang, name_index, units=None):
                     external.append([site, alias if alias else enabling])
                     cites.append({"site": site, "kind": "external", "target": num,
                                   "name": enabling, "resolved": bool(alias),
+                                  "context": text[max(0, m.start()-90):m.end()+40]})
+                spans.append((m.start(), m.end()))
+            for m in EXT_ENABLING_RANGE[lang].finditer(text):
+                if any(m.start() < b and a < m.end() for a, b in spans):
+                    continue
+                lo, hi = int(m.group(1)), int(m.group(2))
+                if not (0 < hi - lo <= 60):
+                    continue
+                enabling = (rec.get("_enabling") or "").strip()
+                alias = resolve_name(name_index, enabling) if enabling else None
+                for n in range(lo, hi + 1):
+                    external.append([site, alias if alias else enabling])
+                    cites.append({"site": site, "kind": "external",
+                                  "target": str(n), "name": enabling,
+                                  "resolved": bool(alias),
                                   "context": text[max(0, m.start()-90):m.end()+40]})
                 spans.append((m.start(), m.end()))
             # longest forms first: a clause + subsection pair
@@ -902,6 +1229,26 @@ def extract_refs(rec, lang, name_index, units=None):
                 for i in range(a, b):
                     chars[i] = " "
             masked = "".join(chars)
+        # range citations ("sections 42 to 45"): one internal
+        # reference per number in the range
+        range_spans = []
+        for m in INT_RANGE[lang].finditer(masked):
+            lo, hi = int(m.group(1)), int(m.group(2))
+            if not (0 < hi - lo <= 60):
+                continue
+            for n in range(lo, hi + 1):
+                internal.append([site, str(n)])
+                cites.append({"site": site, "kind": "internal",
+                              "target": str(n), "name": "",
+                              "resolved": None,
+                              "context": text[max(0, m.start()-90):m.end()+40]})
+            range_spans.append((m.start(), m.end()))
+        if range_spans:
+            chars = list(masked)
+            for a, b in range_spans:
+                for i in range(a, b):
+                    chars[i] = " "
+            masked = "".join(chars)
         for pat in (INT_SUB[lang], INT_BARE[lang], INT_CLAUSE[lang]):
             for m in pat.finditer(masked):
                 internal.append([site, m.group(1)])
@@ -948,6 +1295,36 @@ def extract_refs(rec, lang, name_index, units=None):
                           "name": "", "resolved": None,
                           "context": text[max(0, m.start()-90):m.end()+40]})
     return internal, external, defrefs, cites
+
+def resolve_pair(sections, site, tgt):
+    """The section identity a bare internal target resolves
+    to (fix class 3a; MODEL R3 as restated Dec 9, 2026): the
+    citing context first; if the label is absent there but
+    present in another context of the same instrument, that
+    context (the body first, then contexts in document
+    order). Schedules cite the body's sections this way
+    ("section 218 of this Act" from Schedule 1), and the body
+    cites schedules'. Returns None when no context carries
+    the label. A target recorded as "ctx:label" (a citation
+    naming its schedule) resolves only in that context."""
+    pair = target_pair(site, tgt)
+    pairs = {(s["ctx"], s["label"]) for s in sections}
+    if pair in pairs:
+        return pair
+    if ":" in tgt:
+        return None
+    label = tgt
+    ctx_order = []
+    for s in sections:
+        if s["ctx"] not in ctx_order:
+            ctx_order.append(s["ctx"])
+    if "body" in ctx_order:
+        ctx_order.remove("body")
+        ctx_order.insert(0, "body")
+    for c in ctx_order:
+        if (c, label) in pairs:
+            return (c, label)
+    return None
 
 # ---------------- collection ----------------
 
@@ -1137,12 +1514,14 @@ def target_pair(site, tgt):
     return (site_ctx(site), tgt)
 
 def faults(rec, chpos, nchapters):
-    # Internal faults are context-scoped (model audit F5): a bare
-    # citation resolves only against sections in the citing
-    # section's own context, because schedules restart numbering.
-    pairs = {(s["ctx"], s["label"]) for s in rec["sections"]}
+    # Internal faults are context-scoped (model audit F5),
+    # with the cross-context fallback of MODEL R3 as restated
+    # Dec 9, 2026 (fix class 3a): a bare citation resolves
+    # against its own context first, then against the whole
+    # instrument; it faults only when no context carries the
+    # label.
     internal = [r for r in rec["internalRefs"]
-                if target_pair(r[0], r[1]) not in pairs]
+                if resolve_pair(rec["sections"], r[0], r[1]) is None]
     external = [r for r in rec["externalRefs"] if r[1] not in chpos]
     dset = set(rec["defs"])
     defrefs = [r for r in rec["defRefs"] if r[1] not in dset]
@@ -1220,8 +1599,19 @@ def emit(cache, outdir, excluded):
                 pairpos = {}
                 for pos, s in enumerate(rec["sections"]):
                     pairpos.setdefault((s["ctx"], s["label"]), pos)
-                int_triples = [(site, tgt, pairpos.get(target_pair(site, tgt),
-                                                       len(rec["sections"])))
+                # In the Lean data a cross-context target is
+                # spelled "ctx:label" for the context that
+                # carries it, so Basic.lean's targetPair reads
+                # exactly the pair the position points at; a
+                # same-context target keeps its bare spelling.
+                def int_triple(site, tgt):
+                    rp = resolve_pair(rec["sections"], site, tgt)
+                    if rp is None:
+                        return (site, tgt, len(rec["sections"]))
+                    spelled = (tgt if ":" in tgt or rp[0] == site_ctx(site)
+                               else f"{rp[0]}:{rp[1]}")
+                    return (site, spelled, pairpos.get(rp, len(rec["sections"])))
+                int_triples = [int_triple(site, tgt)
                                for site, tgt in rec["internalRefs"]]
                 defpos = {}
                 for pos, t in enumerate(rec["defs"]):

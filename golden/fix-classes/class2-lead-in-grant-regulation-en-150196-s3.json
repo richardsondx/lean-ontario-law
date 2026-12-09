@@ -1,0 +1,101 @@
+{
+ "caseClass": "2. Lead-in naming the instrument once, bare list items after it",
+ "scope": "Scoped to the two lead-in lists named in citingProvision: the references array lists exactly the records those two lists must produce, and no other records at body:3 are asserted by this case.",
+ "group": "en-regulations",
+ "alias": "regulation/150196",
+ "instrument": "Ontario Regulation 196/15, Calculation of Fees for Pupils for the 2015-2016 School Board Fiscal Year (under the Education Act)",
+ "sourceDocument": "src-data/docs/en/150196.json",
+ "citingProvision": "s. 3 (3), paragraph 8, subparagraph i, and s. 3 (4), paragraph 8, subparagraph i (both sited body:3)",
+ "verbatimText": "i. Total the amounts, if any, determined under the following provisions of the grant regulation: A. Subparagraph 1 iii of subsection 34 (2). B. Subparagraph 2 iv of subsection 34 (2). C. Subparagraph 3 iv of subsection 34 (2). D. Clause 34 (3) (a). E. Clause 34 (3) (b). F. Paragraph 1 of subsection 34 (4). G. Paragraph 2 of subsection 34 (4). H. Paragraph 1 of subsection 34 (7). [second list, s. 3 (4):] i. Total the amounts, if any, determined under the following provisions of the grant regulation: A. Subparagraph 1 vi of subsection 34 (2). B. Subparagraph 2 vii of subsection 34 (2). C. Subparagraph 3 vii of subsection 34 (2). D. Clause 34 (3) (c). E. Clause 34 (3) (d). F. Paragraph 3 of subsection 34 (4). G. Paragraph 4 of subsection 34 (4). H. Paragraph 2 of subsection 34 (7).",
+ "sections": [
+  {
+   "context": "body",
+   "label": "3",
+   "subdivisions": 275,
+   "definedTerms": []
+  }
+ ],
+ "references": [
+  {
+   "site": "body:3",
+   "kind": "external",
+   "name": "Ontario Regulation 195/15"
+  },
+  {
+   "site": "body:3",
+   "kind": "external",
+   "name": "Ontario Regulation 195/15"
+  },
+  {
+   "site": "body:3",
+   "kind": "external",
+   "name": "Ontario Regulation 195/15"
+  },
+  {
+   "site": "body:3",
+   "kind": "external",
+   "name": "Ontario Regulation 195/15"
+  },
+  {
+   "site": "body:3",
+   "kind": "external",
+   "name": "Ontario Regulation 195/15"
+  },
+  {
+   "site": "body:3",
+   "kind": "external",
+   "name": "Ontario Regulation 195/15"
+  },
+  {
+   "site": "body:3",
+   "kind": "external",
+   "name": "Ontario Regulation 195/15"
+  },
+  {
+   "site": "body:3",
+   "kind": "external",
+   "name": "Ontario Regulation 195/15"
+  },
+  {
+   "site": "body:3",
+   "kind": "external",
+   "name": "Ontario Regulation 195/15"
+  },
+  {
+   "site": "body:3",
+   "kind": "external",
+   "name": "Ontario Regulation 195/15"
+  },
+  {
+   "site": "body:3",
+   "kind": "external",
+   "name": "Ontario Regulation 195/15"
+  },
+  {
+   "site": "body:3",
+   "kind": "external",
+   "name": "Ontario Regulation 195/15"
+  },
+  {
+   "site": "body:3",
+   "kind": "external",
+   "name": "Ontario Regulation 195/15"
+  },
+  {
+   "site": "body:3",
+   "kind": "external",
+   "name": "Ontario Regulation 195/15"
+  },
+  {
+   "site": "body:3",
+   "kind": "external",
+   "name": "Ontario Regulation 195/15"
+  },
+  {
+   "site": "body:3",
+   "kind": "external",
+   "name": "Ontario Regulation 195/15"
+  }
+ ],
+ "notes": "Hand-written from the raw cached e-Laws HTML. 'grant regulation' is a defined term of this Regulation: s. 1 defines it as Ontario Regulation 195/15 (Grants for Student Needs - Legislative Grants for the 2015-2016 School Board Fiscal Year), so the expected external name is that regulation, recorded in the by-number form the corpus uses for regulations (compare 'Ontario Regulation 101/94' in golden/en-200663.json). Each list has eight items, every item citing a provision of s. 34 of the grant regulation; the lead-in names the instrument once and the items are bare, so all 16 records (8 per list, 2 lists) are external to Ontario Regulation 195/15 and none is internal. No internal record with target 34 at body:3 may be produced by these two lists. Section entry counted by hand under MODEL B2 (subsection 9, paragraph 56, subpara 149, subsubpara 56, clause 5 = 275); it is given so the case can be promoted to a full-instrument file later, but this case asserts only the listed records."
+}

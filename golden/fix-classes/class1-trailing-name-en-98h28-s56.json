@@ -1,0 +1,36 @@
+{
+ "caseClass": "1. Trailing-name multi-section list (name scope across a list)",
+ "scope": "Complete for the citing section: every reference in s. 56 of the citing instrument is listed.",
+ "group": "en-statutes",
+ "alias": "statute/98h28",
+ "instrument": "Highway 407 Act, 1998, S.O. 1998, c. 28",
+ "sourceDocument": "src-data/docs/en/98h28.json",
+ "citingProvision": "s. 56 (1)",
+ "verbatimText": "56 (1) For the purposes of regulations made by the Minister of Transportation under subsections 123 (1), 128 (7) and 151 (2) of the «Highway Traffic Act», Highway 407 shall be deemed to be part of the King's Highway. 1998, c. 28, s. 56 (1).",
+ "sections": [
+  {
+   "context": "body",
+   "label": "56",
+   "subdivisions": 1,
+   "definedTerms": []
+  }
+ ],
+ "references": [
+  {
+   "site": "body:56",
+   "kind": "external",
+   "name": "Highway Traffic Act"
+  },
+  {
+   "site": "body:56",
+   "kind": "external",
+   "name": "Highway Traffic Act"
+  },
+  {
+   "site": "body:56",
+   "kind": "external",
+   "name": "Highway Traffic Act"
+  }
+ ],
+ "notes": "Hand-written from the raw cached e-Laws HTML, independently of the generator. The three numbers (123, 128, 151) are subsections of the «Highway Traffic Act», named at the end of the list; none is a section of the Highway 407 Act, 1998, so no internal record at body:56 is expected and the current internal fault rows for targets 123, 128 and 151 at this site must disappear. One external record per number in the list (golden counting rule: every number in a list is its own citation), all with the same site and name, hence three identical rows. s. 56 (2) contains no numbered citation ('subsection (1)' carries no section number; 'regulations under the «Highway Traffic Act»' carries no provision number, MODEL R2), so the section's reference list is complete at these three rows. Section entry: s. 56 has one subdivision, subsection (2)."
+}

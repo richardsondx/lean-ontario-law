@@ -1,0 +1,37 @@
+{
+ "caseClass": "Negative control B: genuine defect canary (EPA s. 179 (2) citing repealed s. 178) - must remain an internal FAULT",
+ "scope": "Complete for the citing section: every reference in s. 179 of the citing instrument is listed.",
+ "group": "en-statutes",
+ "alias": "statute/90e19",
+ "instrument": "Environmental Protection Act, R.S.O. 1990, c. E.19",
+ "sourceDocument": "src-data/docs/en/90e19.json",
+ "citingProvision": "s. 179 (2)",
+ "verbatimText": "'(2) Subsection (1) does not apply in respect of section 178 and the enactment of section 178 or a by-law pursuant to section 178 does not affect the validity of an Act that was in force immediately before the 8th day of October, 1975. R. S.O. 1990, c. E.19, s. 179.'",
+ "sections": [
+  {
+   "context": "body",
+   "label": "179",
+   "subdivisions": 1,
+   "definedTerms": []
+  }
+ ],
+ "references": [
+  {
+   "site": "body:179",
+   "kind": "internal",
+   "target": "178"
+  },
+  {
+   "site": "body:179",
+   "kind": "internal",
+   "target": "178"
+  },
+  {
+   "site": "body:179",
+   "kind": "internal",
+   "target": "178"
+  }
+ ],
+ "faultExpectation": "These three internal records must NOT resolve: no section 178 exists in this instrument, and all three must remain on the internal fault list after the fix run.",
+ "notes": "Hand-written from the raw cached e-Laws HTML. s. 178 is named three times in s. 179 (2), hence three identical internal records at body:179 (compare results/faults-internal.csv, which holds exactly three rows for this citation). The target does not exist: the consolidation's section sequence runs 177, 177.1, then 179, and the only '178' text in the document is a repeal stub printed as a subsection-class block under s. 177.1 ('178. Repealed: 2001, c. 25, s. 484 (2)'), which is not a section block and creates no section identity under MODEL B1. The golden format records references only, so the fault expectation is stated in the 'faultExpectation' field, on the precedent of the 'pairExpectation' field in golden/en-90e02-pair.json. This is the run's canary: if the fix classes make this fault disappear, the fix has eaten a genuine defect in the law. Section entry: s. 179 has one subdivision, subsection (2)."
+}

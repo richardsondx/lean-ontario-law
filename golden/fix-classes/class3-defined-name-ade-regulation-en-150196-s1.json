@@ -1,0 +1,66 @@
+{
+ "caseClass": "3. Defined-name / short-name citation",
+ "scope": "Scoped to the defined-name form named in citingProvision: the references array lists every 'of the A.D.E. regulation' record in s. 1 of the citing instrument, and no other records at body:1 are asserted by this case.",
+ "group": "en-regulations",
+ "alias": "regulation/150196",
+ "instrument": "Ontario Regulation 196/15, Calculation of Fees for Pupils for the 2015-2016 School Board Fiscal Year (under the Education Act)",
+ "sourceDocument": "src-data/docs/en/150196.json",
+ "citingProvision": "s. 1 (definitions)",
+ "verbatimText": "Defining text, s. 1: '“A.D.E. regulation” means Ontario Regulation 197/15 (Calculation of Average Daily Enrolment for the 2015-2016 School Board Fiscal Year)'. Citing definitions, s. 1: '“continuing education class or course” has the same meaning as in section 14 of the A.D.E. regulation'; '“day school A.D.E. of elementary school pupils of a board” means the average daily enrolment determined for the board under section 8 of the A.D.E. regulation'; '“day school A.D.E. of other pupils of a board” ... under section 13 of the A.D.E. regulation'; '“day school A.D.E. of pupils of a board” ... under section 7 of the A.D.E. regulation'; '“day school A.D.E. of secondary school pupils of a board” ... under section 10 of the A.D.E. regulation'; '“summer school class or course” means a summer school class or course as defined in subsection 17 (1) of the A.D.E. regulation.'",
+ "sections": [
+  {
+   "context": "body",
+   "label": "1",
+   "subdivisions": 17,
+   "definedTerms": [
+    "A.D.E. regulation",
+    "continuing education class or course",
+    "day school A.D.E. of elementary school pupils of a board",
+    "day school A.D.E. of other pupils of a board",
+    "day school A.D.E. of pupils of a board",
+    "day school A.D.E. of secondary school pupils of a board",
+    "day school program",
+    "elementary school pupil",
+    "grant regulation",
+    "isolate board",
+    "P.A.C.",
+    "secondary school pupil",
+    "section 68 board",
+    "summer school class or course"
+   ]
+  }
+ ],
+ "references": [
+  {
+   "site": "body:1",
+   "kind": "external",
+   "name": "Ontario Regulation 197/15"
+  },
+  {
+   "site": "body:1",
+   "kind": "external",
+   "name": "Ontario Regulation 197/15"
+  },
+  {
+   "site": "body:1",
+   "kind": "external",
+   "name": "Ontario Regulation 197/15"
+  },
+  {
+   "site": "body:1",
+   "kind": "external",
+   "name": "Ontario Regulation 197/15"
+  },
+  {
+   "site": "body:1",
+   "kind": "external",
+   "name": "Ontario Regulation 197/15"
+  },
+  {
+   "site": "body:1",
+   "kind": "external",
+   "name": "Ontario Regulation 197/15"
+  }
+ ],
+ "notes": "Hand-written from the raw cached e-Laws HTML. Expected class: external. Justification from the citing text itself: the citing instrument defines the short name in its own s. 1 ('A.D.E. regulation' means Ontario Regulation 197/15), so every 'section N of the A.D.E. regulation' citation in that instrument is a citation of Ontario Regulation 197/15, never an internal reference. Six such citations sit in s. 1 (sections 14, 8, 13, 7, 10 and subsection 17 (1) of the A.D.E. regulation), hence six identical external records at body:1 in the by-number form. This is one of the review's confirmed defined-name forms ('the A.D.E. regulation'). Section entry counted by hand under MODEL B2 (firstdef 1, definition 13, subsection 3 = 17 subdivisions)."
+}

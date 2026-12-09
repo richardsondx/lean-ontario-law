@@ -1,0 +1,233 @@
+{
+ "caseClass": "4. Cited non-legislative document (cited-document, external-class record, never internal)",
+ "scope": "Complete for the citing section: every reference in s. 7 of the citing instrument is listed.",
+ "group": "en-regulations",
+ "alias": "regulation/160485",
+ "instrument": "Ontario Regulation 485/16, Salary and Benefits of Associate Judges (under the Courts of Justice Act)",
+ "sourceDocument": "src-data/docs/en/160485.json",
+ "citingProvision": "s. 7",
+ "verbatimText": "s. 7 (1): '“Compensation Directive” means the document titled “Compensation Directive”, as revised on January 27, 2014, that is issued by Management Board of Cabinet and available from the Treasury Board Secretariat of the Government of Ontario.' s. 7 (2): 'Associate judges shall receive the benefits provided under the following provisions of the Compensation Directive to SMG (Senior Management Group) employees ...: 1. Section 4 of Part I. 2. Part II, other than section 33, subsections 34 (1) to (5), and sections 47, 48, 57, 58 and 59. 3. Section 1, other than subsection 1 (3), and sections 2, 3 and 4 of Appendix A.' s. 7 (3) (modifications, each paragraph naming a Compensation Directive provision, in order): para. 5 'a reference to subsection 34 (1) of the Compensation Directive'; para. 6 'In subsection 43 (8)'; para. 7 'In clause 46 (3) (b)'; para. 7.1 'Despite subsection 53 (2), for the purposes of section 53'; para. 8 'In section 55, as remade by subsection 3 (2) of Appendix A'; para. 9 'Subsection 56 (7), as remade by subsection 3 (5) of Appendix A'; para. 10 'In subsection 64 (1.3), as added by subsection 4 (2) of Appendix A'; para. 11 'In subsection 64 (1.4), as added by subsection 4 (2) of Appendix A'; para. 12 'In section 66'; para. 13 'In subsection 67 (2), as remade by subsection 4 (3) of Appendix A'; para. 14 'Sections 1 (other than subsection 1 (3)), 2 and 3 of Appendix A'; para. 15 'In clause 1 (2) (b) of Appendix A'. s. 7 (4): 'under section 48 of the Compensation Directive'. Internal and enabling-Act text in the same section: s. 7 (3) para. 5 'the rate set out in section 6 of this Regulation' and 'shall be read as a reference to section 6 of this Regulation'; para. 6 'any increases under section 2 of this Regulation'; s. 7 (5) para. 2 'the restrictions ... under sections 46 and 86.1 of the Act, including under any standards of conduct established under subsection 86.1 (9) of the Act'; s. 7 (5) para. 3 'a pension plan as defined in subsection 8 (1)'.",
+ "sections": [
+  {
+   "context": "body",
+   "label": "7",
+   "subdivisions": 37,
+   "definedTerms": [
+    "Compensation Directive"
+   ]
+  }
+ ],
+ "references": [
+  {
+   "site": "body:7",
+   "kind": "external",
+   "name": "Compensation Directive"
+  },
+  {
+   "site": "body:7",
+   "kind": "external",
+   "name": "Compensation Directive"
+  },
+  {
+   "site": "body:7",
+   "kind": "external",
+   "name": "Compensation Directive"
+  },
+  {
+   "site": "body:7",
+   "kind": "external",
+   "name": "Compensation Directive"
+  },
+  {
+   "site": "body:7",
+   "kind": "external",
+   "name": "Compensation Directive"
+  },
+  {
+   "site": "body:7",
+   "kind": "external",
+   "name": "Compensation Directive"
+  },
+  {
+   "site": "body:7",
+   "kind": "external",
+   "name": "Compensation Directive"
+  },
+  {
+   "site": "body:7",
+   "kind": "external",
+   "name": "Compensation Directive"
+  },
+  {
+   "site": "body:7",
+   "kind": "external",
+   "name": "Compensation Directive"
+  },
+  {
+   "site": "body:7",
+   "kind": "external",
+   "name": "Compensation Directive"
+  },
+  {
+   "site": "body:7",
+   "kind": "external",
+   "name": "Compensation Directive"
+  },
+  {
+   "site": "body:7",
+   "kind": "external",
+   "name": "Compensation Directive"
+  },
+  {
+   "site": "body:7",
+   "kind": "external",
+   "name": "Compensation Directive"
+  },
+  {
+   "site": "body:7",
+   "kind": "external",
+   "name": "Compensation Directive"
+  },
+  {
+   "site": "body:7",
+   "kind": "external",
+   "name": "Compensation Directive"
+  },
+  {
+   "site": "body:7",
+   "kind": "external",
+   "name": "Compensation Directive"
+  },
+  {
+   "site": "body:7",
+   "kind": "external",
+   "name": "Compensation Directive"
+  },
+  {
+   "site": "body:7",
+   "kind": "external",
+   "name": "Compensation Directive"
+  },
+  {
+   "site": "body:7",
+   "kind": "external",
+   "name": "Compensation Directive"
+  },
+  {
+   "site": "body:7",
+   "kind": "external",
+   "name": "Compensation Directive"
+  },
+  {
+   "site": "body:7",
+   "kind": "external",
+   "name": "Compensation Directive"
+  },
+  {
+   "site": "body:7",
+   "kind": "external",
+   "name": "Compensation Directive"
+  },
+  {
+   "site": "body:7",
+   "kind": "external",
+   "name": "Compensation Directive"
+  },
+  {
+   "site": "body:7",
+   "kind": "external",
+   "name": "Compensation Directive"
+  },
+  {
+   "site": "body:7",
+   "kind": "external",
+   "name": "Compensation Directive"
+  },
+  {
+   "site": "body:7",
+   "kind": "external",
+   "name": "Compensation Directive"
+  },
+  {
+   "site": "body:7",
+   "kind": "external",
+   "name": "Compensation Directive"
+  },
+  {
+   "site": "body:7",
+   "kind": "external",
+   "name": "Compensation Directive"
+  },
+  {
+   "site": "body:7",
+   "kind": "external",
+   "name": "Compensation Directive"
+  },
+  {
+   "site": "body:7",
+   "kind": "external",
+   "name": "Compensation Directive"
+  },
+  {
+   "site": "body:7",
+   "kind": "external",
+   "name": "Compensation Directive"
+  },
+  {
+   "site": "body:7",
+   "kind": "external",
+   "name": "Compensation Directive"
+  },
+  {
+   "site": "body:7",
+   "kind": "external",
+   "name": "Compensation Directive"
+  },
+  {
+   "site": "body:7",
+   "kind": "external",
+   "name": "Compensation Directive"
+  },
+  {
+   "site": "body:7",
+   "kind": "external",
+   "name": "Compensation Directive"
+  },
+  {
+   "site": "body:7",
+   "kind": "external",
+   "name": "Courts of Justice Act"
+  },
+  {
+   "site": "body:7",
+   "kind": "external",
+   "name": "Courts of Justice Act"
+  },
+  {
+   "site": "body:7",
+   "kind": "external",
+   "name": "Courts of Justice Act"
+  },
+  {
+   "site": "body:7",
+   "kind": "internal",
+   "target": "6"
+  },
+  {
+   "site": "body:7",
+   "kind": "internal",
+   "target": "6"
+  },
+  {
+   "site": "body:7",
+   "kind": "internal",
+   "target": "2"
+  },
+  {
+   "site": "body:7",
+   "kind": "internal",
+   "target": "8"
+  }
+ ],
+ "notes": "Hand-written from the raw cached e-Laws HTML, block by block. The Compensation Directive is a Treasury Board / Management Board of Cabinet document, not legislation: s. 7 (1) defines it as a titled document issued by Management Board of Cabinet. Every numbered provision cited from it is therefore a cited-document record, expressed here in the only external form the golden format has (kind 'external', name as written, 'Compensation Directive'), and never an internal record. Count: s. 7 (2) list = 13 (Part I s. 4: 1; Part II numbers 33, 34, 47, 48, 57, 58, 59: 7; Appendix A numbers 1, 1, 2, 3, 4: 5); s. 7 (3) modification paragraphs = 21 (paras. 5:1, 6:1, 7:1, 7.1:2, 8:2, 9:2, 10:2, 11:2, 12:1, 13:2, 14:4, 15:1); s. 7 (4) = 1 (section 48). Total 35. Numberless forms in the same paragraphs ('clause (1) (d) of that section', 'paragraphs 7 and 12' of s. 7 (3) itself) carry no section number and are not recorded, per the corpus counting rules. The four internal records (targets 6, 6, 2, 8, all 'of this Regulation' / bare forms pointing at this Regulation's own sections) and the three enabling-Act records ('sections 46 and 86.1 of the Act', 'subsection 86.1 (9) of the Act', MODEL R4: in a regulation 'of the Act' is the enabling Act, the Courts of Justice Act per the catalogue) are included so the section's list is complete and the cited-document records cannot be satisfied by relabelling them. Section entry counted by hand under MODEL B2 (firstdef 1, subsection 5, paragraph 22, subpara 7, subsubpara 2 = 37 subdivisions)."
+}

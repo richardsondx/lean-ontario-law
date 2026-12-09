@@ -186,7 +186,110 @@ def main():
                   f"{len(want_sections)} sections, "
                   f"{len(want['references'])} references")
     print(f"golden: {len(files) - failures}/{len(files)} pass")
-    return 1 if failures else 0
+
+    # Scoped cases for the reader-feedback fix classes
+    # (golden/fix-classes/, Dec 9, 2026): each file asserts the
+    # generator's records at named sites, not whole instruments.
+    # "Complete for the citing section" files compare the full
+    # reference multiset at their sites; "Scoped" files require
+    # their records as a sub-multiset plus the negative
+    # assertions stated in their notes (encoded below, by file).
+    from collections import Counter
+    def rkey(r):
+        return (r["site"], r["kind"],
+                r.get("target") or r.get("name") or r.get("term"))
+    # Negative assertions from the case notes: internal records
+    # that must NOT appear at the site (they are the misreads
+    # the fix classes remove).
+    FORBIDDEN = {
+        "class2-lead-in-grant-regulation-en-150196-s3.json":
+            {("body:3", "internal", "34")},
+        "class2-lead-in-grant-regulation-en-160216-s3.json":
+            {("body:3", "internal", "34")},
+        "class3-defined-name-ade-regulation-en-150196-s1.json":
+            {("body:1", "internal", t)
+             for t in ("7", "8", "10", "13", "14", "17")},
+    }
+    scoped_files = sorted(glob.glob(
+        os.path.join(ROOT, "golden", "fix-classes", "*.json")))
+    scoped_failures = 0
+    for path in scoped_files:
+        with open(path) as f:
+            want = json.load(f)
+        got_sections, got_refs, _t = generator_view(want["group"], want["alias"])
+        problems = []
+        for ws in want.get("sections") or []:
+            gs = [s for s in got_sections
+                  if s["context"] == ws["context"] and s["label"] == ws["label"]]
+            if not gs:
+                problems.append(f"section {ws['context']}:{ws['label']} missing")
+                continue
+            g = gs[0]
+            if (g["subdivisions"] != ws["subdivisions"]
+                    or g["definedTerms"] != sorted(ws.get("definedTerms", []))):
+                problems.append(
+                    f"section {ws['context']}:{ws['label']} differs: golden "
+                    f"{ws['subdivisions']} subdivs {sorted(ws.get('definedTerms', []))} "
+                    f"vs generator {g['subdivisions']} {g['definedTerms']}")
+        sites = {r["site"] for r in want["references"]}
+        got_at = [r for r in got_refs if r["site"] in sites]
+        # Cross-context targets (fix class 5): the golden file
+        # spells a target in another context explicitly
+        # ("body:218"); the generator records the bare label
+        # and resolves it across contexts under MODEL R3 as
+        # restated. Normalize the generator's records to the
+        # explicit spelling when the fallback resolution in
+        # tools/generate.py (resolve_pair) lands in another
+        # context, as the case file's notes direct.
+        sec_dicts = [{"ctx": s["context"], "label": s["label"]}
+                     for s in got_sections]
+        for r in got_at:
+            if r["kind"] == "internal" and ":" not in r["target"]:
+                rp = gen.resolve_pair(sec_dicts, r["site"], r["target"])
+                sctx = ("body" if r["site"] == "frontmatter"
+                        else r["site"].split(":", 1)[0])
+                if rp is not None and rp[0] != sctx:
+                    r["target"] = f"{rp[0]}:{rp[1]}"
+        wc = Counter(map(rkey, want["references"]))
+        gc = Counter(map(rkey, got_at))
+        if want.get("scope", "").startswith("Complete"):
+            if wc != gc:
+                problems.append(
+                    f"references at {sorted(sites)} differ: golden "
+                    f"{sum(wc.values())}, generator {sum(gc.values())}")
+                for k in sorted((wc - gc).elements())[:8]:
+                    problems.append(f"  only golden: {k}")
+                for k in sorted((gc - wc).elements())[:8]:
+                    problems.append(f"  only generator: {k}")
+        else:
+            missing = wc - gc
+            if missing:
+                problems.append("scoped records missing from generator output")
+                for k in sorted(missing.elements())[:8]:
+                    problems.append(f"  missing: {k}")
+            for k in FORBIDDEN.get(os.path.basename(path), set()):
+                if gc.get(k):
+                    problems.append(f"  forbidden record present: {k} x{gc[k]}")
+        if "faultExpectation" in want:
+            sec_dicts = [{"ctx": s["context"], "label": s["label"]}
+                         for s in got_sections]
+            for r in want["references"]:
+                if r["kind"] == "internal":
+                    rp = gen.resolve_pair(sec_dicts, r["site"], r["target"])
+                    if rp is not None:
+                        problems.append(
+                            f"fault expectation broken: {r} resolves to {rp}")
+        if problems:
+            scoped_failures += 1
+            print(f"FAIL fix-classes/{os.path.basename(path)} ({want['alias']})")
+            for p in problems:
+                print(" ", p)
+        else:
+            print(f"PASS fix-classes/{os.path.basename(path)} ({want['alias']}): "
+                  f"{len(want['references'])} scoped references")
+    print(f"fix-classes: {len(scoped_files) - scoped_failures}/"
+          f"{len(scoped_files)} pass")
+    return 1 if (failures or scoped_failures) else 0
 
 
 if __name__ == "__main__":

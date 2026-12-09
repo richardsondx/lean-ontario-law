@@ -1,0 +1,26 @@
+{
+ "caseClass": "Negative control A: genuine internal citation that must stay internal",
+ "scope": "Complete for the citing section: every reference in s. 5 of the citing instrument is listed.",
+ "group": "en-regulations",
+ "alias": "regulation/160485",
+ "instrument": "Ontario Regulation 485/16, Salary and Benefits of Associate Judges (under the Courts of Justice Act)",
+ "sourceDocument": "src-data/docs/en/160485.json",
+ "citingProvision": "s. 5 (2)",
+ "verbatimText": "'(2) Subsection (1) does not apply to expenses for which reimbursement is provided under section 4. O. Reg. 485/16, s. 5 (2).' (The trailing credit is amendment history and carries no reference, per the corpus rules.)",
+ "sections": [
+  {
+   "context": "body",
+   "label": "5",
+   "subdivisions": 12,
+   "definedTerms": []
+  }
+ ],
+ "references": [
+  {
+   "site": "body:5",
+   "kind": "internal",
+   "target": "4"
+  }
+ ],
+ "notes": "Hand-written from the raw cached e-Laws HTML. 'section 4' here is this Regulation's own s. 4 (travel and related expenses), a bare citation with no instrument name, no defined name, no lead-in and no document: it must remain exactly one internal record, target 4, at body:5, and it resolves (s. 4 exists). The rest of s. 5 cites only its own subsections by numberless forms ('under subsection (1)', 'under subsection (3)'), which the corpus does not record. If any fix for classes 1 to 4 reclassifies this record, the fix is wrong. Section entry counted by hand under MODEL B2 (clause 5, subsection 5, paragraph 2 = 12 subdivisions)."
+}

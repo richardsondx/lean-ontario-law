@@ -1,0 +1,71 @@
+{
+ "caseClass": "5. Cross-context self-citation (schedule cites the body's sections of the same instrument)",
+ "scope": "Complete for the citing section: every reference in Schedule 1, s. 11 of the citing instrument is listed.",
+ "group": "en-statutes",
+ "alias": "statute/90e02",
+ "instrument": "Education Act, R.S.O. 1990, c. E.2",
+ "sourceDocument": "src-data/docs/en/90e02.json",
+ "citingProvision": "Schedule 1, s. 11 (site sch1:11)",
+ "verbatimText": "s. 11 (2): 'An application may be commenced under this section at the same time as or after an application in respect of the member is commenced under section 218 of this Act or under section 83 of the «Municipal Elections Act, 1996».' s. 11 (3) (b): 'the day the Superior Court of Justice, under subsection 218 (3) of this Act, (i) orders ... or (ii) declares ...'. s. 11 (3) (c): 'the day the Superior Court of Justice makes a determination under subsection 83 (1) of the «Municipal Elections Act, 1996» ...'. s. 11 (5): 'Subsection 83 (3) and sections 85 and 86 and subsections 87 (1) and (2) of the «Municipal Elections Act, 1996» apply to an application made under this section, with necessary modifications.' s. 11 (6): 'A claim in an application under this section may be joined with a claim in an application under section 218 of this Act, with a claim under section 83 of the «Municipal Elections Act, 1996» or with claims under both ...'.",
+ "sections": [
+  {
+   "context": "sch1",
+   "label": "11",
+   "subdivisions": 12,
+   "definedTerms": []
+  }
+ ],
+ "references": [
+  {
+   "site": "sch1:11",
+   "kind": "internal",
+   "target": "body:218"
+  },
+  {
+   "site": "sch1:11",
+   "kind": "internal",
+   "target": "body:218"
+  },
+  {
+   "site": "sch1:11",
+   "kind": "internal",
+   "target": "body:218"
+  },
+  {
+   "site": "sch1:11",
+   "kind": "external",
+   "name": "Municipal Elections Act, 1996"
+  },
+  {
+   "site": "sch1:11",
+   "kind": "external",
+   "name": "Municipal Elections Act, 1996"
+  },
+  {
+   "site": "sch1:11",
+   "kind": "external",
+   "name": "Municipal Elections Act, 1996"
+  },
+  {
+   "site": "sch1:11",
+   "kind": "external",
+   "name": "Municipal Elections Act, 1996"
+  },
+  {
+   "site": "sch1:11",
+   "kind": "external",
+   "name": "Municipal Elections Act, 1996"
+  },
+  {
+   "site": "sch1:11",
+   "kind": "external",
+   "name": "Municipal Elections Act, 1996"
+  },
+  {
+   "site": "sch1:11",
+   "kind": "external",
+   "name": "Municipal Elections Act, 1996"
+  }
+ ],
+ "notes": "Hand-written from the raw cached e-Laws HTML. FORMAT CHOICE (stated per the assignment): the golden reference format writes an internal target as a bare label for the citing context and as 'ctx:label' for a named schedule, and has no spelling for 'the body, from inside a schedule'. This case therefore writes the true target context explicitly, as target 'body:218': the three 'section 218 of this Act' citations in Schedule 1, s. 11 point at s. 218 of the Act's body, which exists in the same instrument (body s. 218 (1) opens 'Any person entitled to vote at the election of members of a board may commence an application in the Superior Court of Justice for a declaration that the office of a member of such board has become vacant', the body twin of the Schedule 1 application). Expected outcome under the fix class: these records resolve within the instrument and produce NO internal fault; a checker that compares targets literally must be taught the 'body:' spelling, and a checker that cannot must at minimum not fault them. Schedule 1 has no s. 218 of its own (its sections run 1 to 18), which is exactly why the same-context rule R3 faults them today (fault rows at sch1:11 for target 218 are in results/faults-internal.csv). The seven «Municipal Elections Act, 1996» records at the same site (s. 83 in (2), s. 83 in (3) (c), ss. 83, 85, 86, 87 in (5), s. 83 in (6)) are ordinary external records and are included so the section's list is complete. Section entry counted by hand under MODEL B2 (subsection 5, paragraph 3, subpara 4 = 12 subdivisions)."
+}
