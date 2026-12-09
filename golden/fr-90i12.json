@@ -1,0 +1,86 @@
+{
+ "group": "fr-statutes",
+ "alias": "loi/90i12",
+ "sections": [
+  {
+   "context": "body",
+   "label": "1",
+   "subdivisions": 3,
+   "definedTerms": [
+    "assignation",
+    "province",
+    "tribunal"
+   ]
+  },
+  {
+   "context": "body",
+   "label": "2",
+   "subdivisions": 6,
+   "definedTerms": []
+  },
+  {
+   "context": "body",
+   "label": "3",
+   "subdivisions": 0,
+   "definedTerms": []
+  },
+  {
+   "context": "body",
+   "label": "4",
+   "subdivisions": 0,
+   "definedTerms": []
+  },
+  {
+   "context": "body",
+   "label": "5",
+   "subdivisions": 3,
+   "definedTerms": []
+  },
+  {
+   "context": "body",
+   "label": "6",
+   "subdivisions": 1,
+   "definedTerms": []
+  },
+  {
+   "context": "body",
+   "label": "7",
+   "subdivisions": 1,
+   "definedTerms": []
+  },
+  {
+   "context": "body",
+   "label": "8",
+   "subdivisions": 0,
+   "definedTerms": []
+  }
+ ],
+ "references": [
+  {
+   "site": "body:3",
+   "kind": "internal",
+   "target": "2"
+  },
+  {
+   "site": "body:3",
+   "kind": "internal",
+   "target": "6"
+  },
+  {
+   "site": "body:3",
+   "kind": "internal",
+   "target": "6"
+  },
+  {
+   "site": "body:4",
+   "kind": "internal",
+   "target": "2"
+  },
+  {
+   "site": "body:5",
+   "kind": "internal",
+   "target": "2"
+  }
+ ],
+ "notes": "Loi sur les assignations interprovinciales, L.R.O. 1990, chap. I.12 (Interprovincial Subpoenas Act). French statute with definitions in s.1 and a schedule: the heading block of class 'schedule' reading 'ANNEXE 1 Indemnités de témoin et frais de déplacement des témoins' opens context sch1. The annexe contains no section blocks (a parawtab introduction, a class MODEL does not list, plus paragraph and subpara items), so it adds no sections; its dollar amounts (60 $, 48 $, 20 $) are not citations. References to 'l'annexe 1' in ss.2 and 4 are recorded as internal with target 'sch1'. The headingx block 'Annexe 2 Abrogée : 2017, chap. 20, annexe 11, art. 15.' is a repeal notice for a second schedule; it was not treated as opening a sch2 context (its text is mixed-case 'Annexe', and only history blocks follow it). Amendment history is in footnoteLeft blocks throughout (excluded), and inline credits ('L.R.O. 1990, chap. I.12, art. 1; ...') at the ends of blocks are excluded. Unnumbered self-references were not recorded: 'le paragraphe (3)' and 'l'alinéa (1) a)' in s.2, 'du présent article' in s.7 (2). Section 8's 'une loi du Parlement du Canada' names no instrument and was not recorded."
+}

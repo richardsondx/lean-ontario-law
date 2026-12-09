@@ -1,0 +1,221 @@
+{
+ "group": "en-regulations",
+ "alias": "regulation/200663",
+ "sections": [
+  {
+   "context": "body",
+   "label": "1",
+   "subdivisions": 40,
+   "definedTerms": [
+    "additive",
+    "bio-based content",
+    "blended diesel",
+    "blended gasoline",
+    "blendstock",
+    "compliance period",
+    "diesel",
+    "fuel supplier",
+    "gasoline",
+    "greenhouse gas intensity",
+    "Guideline",
+    "import",
+    "incoming transfer volume",
+    "inter-refiner agreement",
+    "manufacture",
+    "outgoing transfer volume",
+    "professional engineer",
+    "source separated organics"
+   ]
+  },
+  {
+   "context": "body",
+   "label": "2",
+   "subdivisions": 4,
+   "definedTerms": []
+  },
+  {
+   "context": "body",
+   "label": "3",
+   "subdivisions": 0,
+   "definedTerms": []
+  },
+  {
+   "context": "body",
+   "label": "4",
+   "subdivisions": 0,
+   "definedTerms": []
+  },
+  {
+   "context": "body",
+   "label": "5",
+   "subdivisions": 4,
+   "definedTerms": []
+  },
+  {
+   "context": "body",
+   "label": "6",
+   "subdivisions": 4,
+   "definedTerms": []
+  },
+  {
+   "context": "body",
+   "label": "7",
+   "subdivisions": 15,
+   "definedTerms": []
+  },
+  {
+   "context": "body",
+   "label": "8",
+   "subdivisions": 5,
+   "definedTerms": []
+  },
+  {
+   "context": "body",
+   "label": "9",
+   "subdivisions": 16,
+   "definedTerms": []
+  },
+  {
+   "context": "body",
+   "label": "10",
+   "subdivisions": 14,
+   "definedTerms": []
+  },
+  {
+   "context": "body",
+   "label": "11",
+   "subdivisions": 11,
+   "definedTerms": []
+  },
+  {
+   "context": "body",
+   "label": "12",
+   "subdivisions": 1,
+   "definedTerms": []
+  },
+  {
+   "context": "body",
+   "label": "13",
+   "subdivisions": 0,
+   "definedTerms": []
+  },
+  {
+   "context": "body",
+   "label": "14",
+   "subdivisions": 0,
+   "definedTerms": []
+  },
+  {
+   "context": "body",
+   "label": "15",
+   "subdivisions": 0,
+   "definedTerms": []
+  },
+  {
+   "context": "sch1",
+   "label": "1",
+   "subdivisions": 0,
+   "definedTerms": []
+  },
+  {
+   "context": "sch1",
+   "label": "2",
+   "subdivisions": 0,
+   "definedTerms": []
+  }
+ ],
+ "references": [
+  {
+   "site": "body:1",
+   "kind": "defref",
+   "term": "bio-based content"
+  },
+  {
+   "site": "body:1",
+   "kind": "external",
+   "name": "Ontario Regulation 101/94"
+  },
+  {
+   "site": "body:8",
+   "kind": "internal",
+   "target": "sch1:1"
+  },
+  {
+   "site": "body:9",
+   "kind": "internal",
+   "target": "sch1:2"
+  },
+  {
+   "site": "body:10",
+   "kind": "internal",
+   "target": "8"
+  },
+  {
+   "site": "body:10",
+   "kind": "internal",
+   "target": "9"
+  },
+  {
+   "site": "body:10",
+   "kind": "internal",
+   "target": "8"
+  },
+  {
+   "site": "body:10",
+   "kind": "internal",
+   "target": "9"
+  },
+  {
+   "site": "body:10",
+   "kind": "internal",
+   "target": "8"
+  },
+  {
+   "site": "body:10",
+   "kind": "internal",
+   "target": "9"
+  },
+  {
+   "site": "body:10",
+   "kind": "internal",
+   "target": "8"
+  },
+  {
+   "site": "body:10",
+   "kind": "internal",
+   "target": "9"
+  },
+  {
+   "site": "body:11",
+   "kind": "internal",
+   "target": "8"
+  },
+  {
+   "site": "body:11",
+   "kind": "internal",
+   "target": "9"
+  },
+  {
+   "site": "body:11",
+   "kind": "internal",
+   "target": "8"
+  },
+  {
+   "site": "body:11",
+   "kind": "internal",
+   "target": "9"
+  },
+  {
+   "site": "body:11",
+   "kind": "internal",
+   "target": "7"
+  },
+  {
+   "site": "sch1:2",
+   "kind": "internal",
+   "target": "9"
+  }
+ ],
+ "tableRefs": [],
+ "notes": "Ontario Regulation 663/20, Cleaner Transportation Fuels, under the Environmental Protection Act. Covers the -e classes: definition-e, defclause-e (MODEL B2 counts defclause as a clause; the 13 defclause-e blocks in s.1 are counted as subdivisions but add no new defined terms, their terms come from the parent definition-e blocks), subsection-e, paragraph-e, clause-e, subclause-e, subpara-e. Sections themselves use the plain class 'section', not 'section-e', in this regulation. Schedule 1 (class schedule-e, heading 'SCHEDULE 1 formulae for calculating bio-based content') restarts numbering: sch1 sections 1 and 2. Inside the schedule, the 'Where,' blocks are class Ssection-e and the variable definitions are equationind1-e; neither class is in MODEL B1/B2, so they are not counted as sections or subdivisions, but they are running text of the schedule sections, and one reference was taken from an equationind1-e block (sch1 s.2, variable 'H', citing subsection 9 (3) of the body). The equation-e formula blocks were not counted. Excluded material: the Table inside s.9 (a real table of compliance periods and percentages; its cells are table-e blocks inside a <table>) is excluded under B6 and no references were taken from it; footnote-e blocks are amendment credits (excluded). Section 1 (2) lists three expressions (Anaerobic digestion output, Composting, Municipal waste) whose meanings are borrowed from Regulation 347; they are paragraph-e blocks, not definition-e, so they are not recorded as definedTerms. Citations of regulations by number are recorded as external with the name as written, including the anaphoric 'that Regulation' (MODEL R6 analogy). Phrases 'made under the Act' attached to those citations were not recorded separately. Sections 13 to 15 are 'Omitted' stubs. A reference to a numbered section of a named schedule is recorded with target 'sch1:1' / 'sch1:2'; a reference to the schedule as a whole has target 'sch1'. RECONCILIATION (Dec 8, 2026): (1) Removed 7 rows under MODEL R2 (no provision number): 'Professional Engineers Act' at s.1 ('holds a licence, limited licence, provisional licence or temporary licence under the Professional Engineers Act'); 'Ontario Regulation 79/15' at s.1 ('has the same meaning as in Ontario Regulation 79/15 (Alternative Low-Carbon Fuels) made under the Act' - a regulation named with no section cited, so the earlier note's R6 sentence no longer applies to it); 'Regulation 347 of the Revised Regulations of Ontario, 1990' at s.1 ('the following words and expressions have the same meanings as in Regulation 347 of the Revised Regulations of Ontario, 1990 (General - Waste Management) made under the Act'); 'that Regulation' at s.1 ('as defined in Part V of that Regulation' - a Part cited as a whole, no section number; the 'section 13 of Ontario Regulation 101/94' citation in the same clause stays); 'Environmental Bill of Rights, 1993' x2 at s.7 ('the environmental registry established under the Environmental Bill of Rights, 1993'); 'Motorized Snow Vehicles Act' at s.9 ('motorized snow vehicles within the meaning of the Motorized Snow Vehicles Act'). (2) Generator-only rows NOT added: each duplicates a citation already recorded once, from a standalone 'subsection N (k)' sentence: s.10 internal 8 x2 and 9 x2, from s.10 (1) paras. 3 and 4 and s.10 (2) paras. 3 and 4 ('met a description set out in subsection 8 (2)' / 'met a description set out in subsection 9 (3)'); the 'sections 8 and 9' list citations in s.10 (1) para. 2 and s.10 (2) para. 2 are recorded once for each number and are not duplicated. Schedule 1 s.2 internal 9 x1, from the equationind1-e block '\"H\" is the volume of gasoline and blended gasoline that the fuel supplier elected to deduct under subsection 9 (3) for the compliance period'. UPDATE (Dec 8, 2026, federal lessons, MODEL B6): added 'tableRefs', the separate table-reference class. The only real table in this instrument is the Table inside s.9 (compliance periods in Column 1, minimum percentages in Column 2, item numbers 1 to 4). Hand-read cell by cell, it contains no citation: no 'section', 'subsection' or named-instrument form appears in any cell; the years (2020-2021, 2025, 2026, 2027, 2028, 2029, 2030), the percentages (10, 11, 13, 15) and the item numbers are values, not provision numbers cited as references. tableRefs is therefore an empty array, declared so the class is exercised for this file. The contents table at the front of the document is a table-of-contents table (MODEL B4/B6) and is not table text."
+}

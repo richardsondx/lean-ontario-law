@@ -1,0 +1,13 @@
+{
+  "instrument": "Education Act",
+  "group": "en-statutes",
+  "alias": "statute/90e02",
+  "sections": [],
+  "references": [],
+  "pairExpectation": {
+    "group": "fr-statutes",
+    "alias": "loi/90e02",
+    "differing": []
+  },
+  "notes": "Combined-label pair record (MODEL I1/I2), derived by hand from the raw source, not from the generator. NAME FLAG for the coordinator: the assignment named this pair for the 'Environmental Protection Act', but code 90e02 in the cached source is the Education Act, R.S.O. 1990, c. E.2 (actName 'Education Act'); the Environmental Protection Act is code 90e19 (statute/90e19). This record follows the code and alias given in the assignment (statute/90e02, pair loi/90e02) and the doc's own title, per the assignment's instruction to use the doc's title. Derivation: the section-class blocks of both documents (en/90e02.json, fr/90e02.json) were read from the raw e-Laws HTML in each doc's 'content' field with a throwaway parser. Context is 'body' until the single schedule heading (class 'schedule': 'Schedule 1 Centre Jules-Léger Consortium' / 'annexe 1 Consortium Centre Jules-Léger'), which opens context sch1; numbering restarts there (sch1 sections 1 to 18 in both languages). Every combined or ranged label was split into individual designations before comparing (MODEL I2): English hyphen ranges ('69-76', '97.-132.', '138-142', '322-326', '327-333', '336-343', dotted ranges '235.1-235.3', '257.20-257.24', '314.6-314.10', and '257.41 - 257. 43' printed with spaces), English comma pairs ('257.26, 257.27', '257.31, 257.32', '257.47, 257.48', and sch1 '8, 9 repealed'), French 'à' ranges ('257.20 à 257.24', '257.41 à 257.43', '277.50 à 277.52', '314.6 à 314.10', '322 à 326', '327 à 333', '336 à 343'), French 'et' pairs ('257.26 et 257.27', '257.31 et 257. 32', '257.47 et 257.48', and sch1 '8 et 9'), and French hyphen ranges mirroring the English ones ('69-76', '97-132', etc.). 22 combined blocks were split in each language. Unlabelled section-class blocks are continuations (MODEL B1) and carry no identity. The source prints ss.257.30 and 257.31 twice in each language (an in-force block and a later repeal stub); identity sets are unaffected. Result: the English identity set and the French identity set each contain 717 (context, label) pairs, and their symmetric difference is empty, so 'differing' is an empty list. Without the I2 split the two sets would differ on almost every combined block, because the consolidations print the same ranges in different combined forms (hyphen vs 'à' vs 'et' vs comma)."
+}

@@ -1,0 +1,89 @@
+Lean Ontario Law: verification build, Dec 8, 2026 (close-out run).
+Library: lake build OnLaw, Build completed successfully.
+Shards: each Gen/*.lean checked with `lake env lean`, exit 0.
+Gen/en-statutes-03.lean failed once under memory contention with
+a parallel build on the shared machine (no error output, process
+killed) and passed on a solo re-run; its PASS line below is from
+that re-run. The run was resumed after two service restarts; the
+PASS lines are the union of the sequential runs, one per shard.
+
+PASS Gen/en-regulations-01.lean
+PASS Gen/en-regulations-02.lean
+PASS Gen/en-regulations-03.lean
+PASS Gen/en-regulations-04.lean
+PASS Gen/en-regulations-05.lean
+PASS Gen/en-regulations-06.lean
+PASS Gen/en-regulations-07.lean
+PASS Gen/en-regulations-08.lean
+PASS Gen/en-regulations-09.lean
+PASS Gen/en-regulations-10.lean
+PASS Gen/en-regulations-11.lean
+PASS Gen/en-regulations-12.lean
+PASS Gen/en-regulations-13.lean
+PASS Gen/en-regulations-14.lean
+PASS Gen/en-regulations-15.lean
+PASS Gen/en-regulations-16.lean
+PASS Gen/en-regulations-17.lean
+PASS Gen/en-regulations-18.lean
+PASS Gen/en-regulations-19.lean
+PASS Gen/en-regulations-20.lean
+PASS Gen/en-regulations-21.lean
+PASS Gen/en-regulations-22.lean
+PASS Gen/en-regulations-23.lean
+PASS Gen/en-regulations-24.lean
+PASS Gen/en-statutes-01.lean
+PASS Gen/en-statutes-02.lean
+PASS Gen/en-statutes-03.lean
+PASS Gen/en-statutes-04.lean
+PASS Gen/en-statutes-05.lean
+PASS Gen/en-statutes-06.lean
+PASS Gen/en-statutes-07.lean
+PASS Gen/en-statutes-08.lean
+PASS Gen/en-statutes-09.lean
+PASS Gen/en-statutes-10.lean
+PASS Gen/en-statutes-11.lean
+PASS Gen/en-statutes-12.lean
+PASS Gen/en-statutes-13.lean
+PASS Gen/en-statutes-14.lean
+PASS Gen/en-statutes-15.lean
+PASS Gen/en-statutes-16.lean
+PASS Gen/en-statutes-17.lean
+PASS Gen/en-statutes-18.lean
+PASS Gen/en-statutes-19.lean
+PASS Gen/fr-regulations-01.lean
+PASS Gen/fr-regulations-02.lean
+PASS Gen/fr-regulations-03.lean
+PASS Gen/fr-regulations-04.lean
+PASS Gen/fr-regulations-05.lean
+PASS Gen/fr-regulations-06.lean
+PASS Gen/fr-regulations-07.lean
+PASS Gen/fr-regulations-08.lean
+PASS Gen/fr-regulations-09.lean
+PASS Gen/fr-regulations-10.lean
+PASS Gen/fr-regulations-11.lean
+PASS Gen/fr-regulations-12.lean
+PASS Gen/fr-regulations-13.lean
+PASS Gen/fr-regulations-14.lean
+PASS Gen/fr-regulations-15.lean
+PASS Gen/fr-regulations-16.lean
+PASS Gen/fr-regulations-17.lean
+PASS Gen/fr-regulations-18.lean
+PASS Gen/fr-statutes-01.lean
+PASS Gen/fr-statutes-02.lean
+PASS Gen/fr-statutes-03.lean
+PASS Gen/fr-statutes-04.lean
+PASS Gen/fr-statutes-05.lean
+PASS Gen/fr-statutes-06.lean
+PASS Gen/fr-statutes-07.lean
+PASS Gen/fr-statutes-08.lean
+PASS Gen/fr-statutes-09.lean
+PASS Gen/fr-statutes-10.lean
+PASS Gen/fr-statutes-11.lean
+PASS Gen/fr-statutes-12.lean
+PASS Gen/fr-statutes-13.lean
+PASS Gen/fr-statutes-14.lean
+PASS Gen/fr-statutes-15.lean
+PASS Gen/fr-statutes-16.lean
+PASS Gen/fr-statutes-17.lean
+PASS Gen/fr-statutes-18.lean
+BUILD-ALL DONE: 79 of 79 shards PASS, 0 FAIL

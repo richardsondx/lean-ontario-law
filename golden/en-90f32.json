@@ -1,0 +1,311 @@
+{
+  "group": "en-statutes",
+  "alias": "statute/90f32",
+  "sections": [
+    {
+      "context": "body",
+      "label": "1",
+      "subdivisions": 10,
+      "definedTerms": [
+        "government agency",
+        "Minister",
+        "Ombudsman",
+        "service"
+      ]
+    },
+    {
+      "context": "body",
+      "label": "2",
+      "subdivisions": 0,
+      "definedTerms": []
+    },
+    {
+      "context": "body",
+      "label": "2.1",
+      "subdivisions": 5,
+      "definedTerms": []
+    },
+    {
+      "context": "body",
+      "label": "3",
+      "subdivisions": 1,
+      "definedTerms": []
+    },
+    {
+      "context": "body",
+      "label": "4",
+      "subdivisions": 2,
+      "definedTerms": []
+    },
+    {
+      "context": "body",
+      "label": "5",
+      "subdivisions": 8,
+      "definedTerms": []
+    },
+    {
+      "context": "body",
+      "label": "6",
+      "subdivisions": 0,
+      "definedTerms": []
+    },
+    {
+      "context": "body",
+      "label": "7",
+      "subdivisions": 0,
+      "definedTerms": []
+    },
+    {
+      "context": "body",
+      "label": "8",
+      "subdivisions": 7,
+      "definedTerms": []
+    },
+    {
+      "context": "body",
+      "label": "9",
+      "subdivisions": 1,
+      "definedTerms": []
+    },
+    {
+      "context": "body",
+      "label": "10",
+      "subdivisions": 5,
+      "definedTerms": []
+    },
+    {
+      "context": "body",
+      "label": "11",
+      "subdivisions": 12,
+      "definedTerms": []
+    },
+    {
+      "context": "body",
+      "label": "12",
+      "subdivisions": 0,
+      "definedTerms": []
+    },
+    {
+      "context": "body",
+      "label": "12.0.1",
+      "subdivisions": 2,
+      "definedTerms": []
+    },
+    {
+      "context": "body",
+      "label": "12.0.2",
+      "subdivisions": 4,
+      "definedTerms": []
+    },
+    {
+      "context": "body",
+      "label": "12.1",
+      "subdivisions": 1,
+      "definedTerms": []
+    },
+    {
+      "context": "body",
+      "label": "12.1.1",
+      "subdivisions": 0,
+      "definedTerms": []
+    },
+    {
+      "context": "body",
+      "label": "12.1.2",
+      "subdivisions": 0,
+      "definedTerms": []
+    },
+    {
+      "context": "body",
+      "label": "12.1.3",
+      "subdivisions": 0,
+      "definedTerms": []
+    },
+    {
+      "context": "body",
+      "label": "12.1.4",
+      "subdivisions": 0,
+      "definedTerms": []
+    },
+    {
+      "context": "body",
+      "label": "12.1.5",
+      "subdivisions": 0,
+      "definedTerms": []
+    },
+    {
+      "context": "body",
+      "label": "12.1.6",
+      "subdivisions": 0,
+      "definedTerms": []
+    },
+    {
+      "context": "body",
+      "label": "12.2",
+      "subdivisions": 5,
+      "definedTerms": []
+    },
+    {
+      "context": "body",
+      "label": "12.3",
+      "subdivisions": 0,
+      "definedTerms": []
+    },
+    {
+      "context": "body",
+      "label": "12.4",
+      "subdivisions": 7,
+      "definedTerms": []
+    },
+    {
+      "context": "body",
+      "label": "12.5",
+      "subdivisions": 6,
+      "definedTerms": [
+        "French Language Services Commissioner"
+      ]
+    },
+    {
+      "context": "body",
+      "label": "12.6",
+      "subdivisions": 4,
+      "definedTerms": []
+    },
+    {
+      "context": "body",
+      "label": "12.7",
+      "subdivisions": 0,
+      "definedTerms": []
+    },
+    {
+      "context": "body",
+      "label": "12.8",
+      "subdivisions": 0,
+      "definedTerms": []
+    },
+    {
+      "context": "body",
+      "label": "12.9",
+      "subdivisions": 3,
+      "definedTerms": []
+    },
+    {
+      "context": "body",
+      "label": "12.10",
+      "subdivisions": 2,
+      "definedTerms": []
+    },
+    {
+      "context": "body",
+      "label": "13",
+      "subdivisions": 3,
+      "definedTerms": []
+    },
+    {
+      "context": "body",
+      "label": "14",
+      "subdivisions": 2,
+      "definedTerms": []
+    },
+    {
+      "context": "body",
+      "label": "15",
+      "subdivisions": 1,
+      "definedTerms": []
+    },
+    {
+      "context": "body",
+      "label": "16",
+      "subdivisions": 3,
+      "definedTerms": []
+    }
+  ],
+  "references": [
+    {
+      "site": "body:2.1",
+      "kind": "defref",
+      "term": "service"
+    },
+    {
+      "site": "body:2.1",
+      "kind": "internal",
+      "target": "1"
+    },
+    {
+      "site": "body:8",
+      "kind": "defref",
+      "term": "government agency"
+    },
+    {
+      "site": "body:8",
+      "kind": "internal",
+      "target": "2.1"
+    },
+    {
+      "site": "body:8",
+      "kind": "internal",
+      "target": "5"
+    },
+    {
+      "site": "body:8",
+      "kind": "internal",
+      "target": "5"
+    },
+    {
+      "site": "body:8",
+      "kind": "internal",
+      "target": "5"
+    },
+    {
+      "site": "body:8",
+      "kind": "internal",
+      "target": "2"
+    },
+    {
+      "site": "body:8",
+      "kind": "internal",
+      "target": "5"
+    },
+    {
+      "site": "body:10",
+      "kind": "internal",
+      "target": "8"
+    },
+    {
+      "site": "body:11",
+      "kind": "defref",
+      "term": "government agency"
+    },
+    {
+      "site": "body:11",
+      "kind": "internal",
+      "target": "1"
+    },
+    {
+      "site": "body:12.4",
+      "kind": "external",
+      "name": "Public Inquiries Act, 2009"
+    },
+    {
+      "site": "body:12.5",
+      "kind": "external",
+      "name": "Ombudsman Act"
+    },
+    {
+      "site": "body:12.5",
+      "kind": "internal",
+      "target": "12.9"
+    },
+    {
+      "site": "body:14",
+      "kind": "internal",
+      "target": "5"
+    },
+    {
+      "site": "body:14",
+      "kind": "internal",
+      "target": "5"
+    }
+  ],
+  "notes": "French Language Services Act, R.S.O. 1990, c. F.32. Chosen for not-yet-in-force text and amendment history. A Pnote block after s.4 announces a replacement of s.4 that is not in force; the replacement text follows in Y-class blocks (Yheadnote, Ysection, 2 Yparagraph, Ysubsection), all excluded under MODEL B5, so s.4 keeps only its in-force subsections (2) and (3) and no references were taken from the Y text or the Pnote (the Pnote itself cites 'section 4 of the Act'; it is editorial matter, excluded by the same decision as in the Opioid Act file). YTOCid and Ytable blocks in the table of contents are likewise excluded. Amendment history appears in footnoteLeft blocks after nearly every section (excluded). Two preamble blocks before s.1 are frontmatter and contain no citation forms. Repealed stubs: ss.12.3, 12.7 and 12.8 are section blocks reading 'Repealed: ...' and count as sections with 0 subdivisions; subsections 11 (4), 12.4 (3.1) and 13 (4) are repealed subsection blocks and count as subdivisions. One section block reads '12.1.1-12.1.6 Repealed: ...'; its label is recorded as written, '12.1.1-12.1.6'. Section 1 has 5 definition blocks but 4 defined terms: the second definition block continues 'government agency' ('and does not include a municipality...'). Section 11 has an unlabeled subsection-class continuation block ('and shall perform such duties...'), counted as a subdivision. The closing headingx block 'SCHEDULE repealed: 2021, c. 40, Sched. 13, s. 16' was not treated as opening a schedule context: it is a repeal notice and no sections or references follow it. The Act's own schedule is repealed, so this file has no schedule context. RECONCILIATION (Dec 8, 2026): (1) Removed 11 rows under MODEL R2/R3 (no section number): the 6 Acts named in the s.1 definitions ('a long-term care home as defined in the Fixing Long-Term Care Act, 2021', 'a home for special care as defined in the Homes for Special Care Act', 'a service provider as defined in the Child, Youth and Family Services Act, 2017', 'a board as defined in the District Social Services Administration Boards Act', 'a local board as defined in the Municipal Affairs Act', 'the Ombudsman appointed under the Ombudsman Act'); 'Legislation Act, 2006' at ss.2.1 and 12.0.2 ('Part III (Regulations) of the Legislation Act, 2006 does not apply...' - a Part cited as a whole); 'Ombudsman Act' at s.12.1 ('Every power possessed by the Ombudsman in carrying out his or her functions and responsibilities under the Ombudsman Act'); 'Restoring Trust, Transparency and Accountability Act, 2018' at ss.12.10 and 15 ('any amendment made by Schedule 20 to the Restoring Trust, Transparency and Accountability Act, 2018' / 'arising from the enactment of Schedule 20 to the Restoring Trust, Transparency and Accountability Act, 2018' - a schedule cited as a whole, no section number). Number-carrying external rows in this file (e.g. s.12.5, 'section 11 of the Ombudsman Act') are unaffected. (2) Generator-only rows NOT added: each duplicates a citation already recorded once, from a standalone 'subsection N (k)' sentence: s.8 internal 5, from '(b.2) prescribing measures for the purposes of paragraph 1 of subsection 5 (1.1)'; s.12.5 internal 12.9, from '\"French Language Services Commissioner\" means the French Language Services Commissioner appointed under subsection 12.9 (1).' UPDATE (Dec 8, 2026, federal lessons, MODEL I2): the repeal stub block '12.1.1-12.1.6 Repealed: ...' is now split into six section entries, 12.1.1 to 12.1.6. The block's text (the repeal stub itself, 0 subdivisions, no defined terms) stays with the first designation, 12.1.1; 12.1.2 to 12.1.6 are label-only entries. The sentence above recording the label 'as written' is superseded. Section entries are now 35; references unchanged at 17."
+}

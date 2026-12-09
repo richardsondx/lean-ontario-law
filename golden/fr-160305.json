@@ -1,0 +1,115 @@
+{
+  "group": "fr-regulations",
+  "alias": "reglement/160305",
+  "sections": [
+    {
+      "context": "body",
+      "label": "1",
+      "subdivisions": 7,
+      "definedTerms": [
+        "établissement",
+        "foyer de soins de longue durée",
+        "hôpital"
+      ]
+    },
+    {
+      "context": "body",
+      "label": "2",
+      "subdivisions": 2,
+      "definedTerms": []
+    },
+    {
+      "context": "body",
+      "label": "3",
+      "subdivisions": 7,
+      "definedTerms": []
+    },
+    {
+      "context": "body",
+      "label": "4",
+      "subdivisions": 13,
+      "definedTerms": []
+    },
+    {
+      "context": "body",
+      "label": "5",
+      "subdivisions": 6,
+      "definedTerms": []
+    },
+    {
+      "context": "body",
+      "label": "6",
+      "subdivisions": 5,
+      "definedTerms": []
+    },
+    {
+      "context": "body",
+      "label": "7",
+      "subdivisions": 0,
+      "definedTerms": []
+    }
+  ],
+  "references": [
+    {
+      "site": "body:1",
+      "kind": "external",
+      "name": "protéger nos collectivités (politique d'échange de timbres) (Loi de 2015 pour)"
+    },
+    {
+      "site": "body:1",
+      "kind": "external",
+      "name": "protéger nos collectivités (politique d'échange de timbres) (Loi de 2015 pour)"
+    },
+    {
+      "site": "body:1",
+      "kind": "defref",
+      "term": "timbre de fentanyl"
+    },
+    {
+      "site": "body:2",
+      "kind": "external",
+      "name": "protéger nos collectivités (politique d'échange de timbres) (Loi de 2015 pour)"
+    },
+    {
+      "site": "body:3",
+      "kind": "external",
+      "name": "protéger nos collectivités (politique d'échange de timbres) (Loi de 2015 pour)"
+    },
+    {
+      "site": "body:3",
+      "kind": "external",
+      "name": "protéger nos collectivités (politique d'échange de timbres) (Loi de 2015 pour)"
+    },
+    {
+      "site": "body:4",
+      "kind": "external",
+      "name": "protéger nos collectivités (politique d'échange de timbres) (Loi de 2015 pour)"
+    },
+    {
+      "site": "body:5",
+      "kind": "external",
+      "name": "protéger nos collectivités (politique d'échange de timbres) (Loi de 2015 pour)"
+    },
+    {
+      "site": "body:5",
+      "kind": "external",
+      "name": "protéger nos collectivités (politique d'échange de timbres) (Loi de 2015 pour)"
+    },
+    {
+      "site": "body:5",
+      "kind": "external",
+      "name": "protéger nos collectivités (politique d'échange de timbres) (Loi de 2015 pour)"
+    },
+    {
+      "site": "body:5",
+      "kind": "external",
+      "name": "protéger nos collectivités (politique d'échange de timbres) (Loi de 2015 pour)"
+    },
+    {
+      "site": "body:6",
+      "kind": "external",
+      "name": "protéger nos collectivités (politique d'échange de timbres) (Loi de 2015 pour)"
+    }
+  ],
+  "notes": "Règlement de l'Ontario 305/16, Dispositions générales (fentanyl patch exchange), French regulation. Its subdivision classes carry an -f suffix that MODEL.md never mentions: definition-f, subsection-f, paragraph-f, clause-f, subpara-f, subsubpara-f, headnote-f, heading1-f, TOCid-f, table-f. They were read as the French equivalents of the B2 classes; sections use the plain class 'section'. The 4 subsubpara-f blocks in s.4 ARE counted as subdivisions under MODEL B2 as amended (Dec 8, 2026): s.4 recounts as paragraph-f 3, subpara-f 5, subsubpara-f 4, subsection-f 1 = 13. Every 'de la Loi' citation is external to the enabling Act with name = the catalogue 'act' value, which the catalogue stores inverted and with a leading space (' protéger nos collectivités (politique d'échange de timbres) (Loi de 2015 pour)'); the leading space is trimmed here. Section 7 is an 'Omis' stub; after it sits one trailing empty block of class 'section' with no label and no text. It is NOT counted as a subdivision (coordinator ruling, Dec 8, 2026: a trailing empty section block with no text is not a subdivision), so s.7 has subdivisions = 0. Inline credits ('Règl. de l'Ont. 305/16, par. 1 (1); Règl. de l'Ont. 311/22, art. 1.') appended to blocks are amendment credits and were excluded. This instrument has no schedule, no table beyond the table of contents, no Y blocks and no footnoteLeft history blocks. Unnumbered self-references ('la disposition 3' in s.4 (1) para. 2 D, 'au paragraphe (1)' in s.5's neighbour blocks, 'cette disposition') were not recorded. RECONCILIATION (Dec 8, 2026): (1) Section counts changed: s.4 subdivisions 9 -> 13 (subsubpara-f blocks now counted under MODEL B2 as amended) and s.7 subdivisions 1 -> 0 (trailing empty section block not a subdivision). (2) Removed 3 bare-mention external rows at s.1 under MODEL R2: 'Loi de 2021 sur le redressement des soins de longue durée' ('Foyer de soins de longue durée au sens de la Loi de 2021 sur le redressement des soins de longue durée') and 'Loi sur les hôpitaux publics' / 'Loi sur les hôpitaux privés' ('Hôpital au sens de la Loi sur les hôpitaux publics ou hôpital privé au sens de la Loi sur les hôpitaux privés'). (3) KEPT under the R2 exception (provision number in a form the generator missed): the s.2 row for the enabling Act. Exact source sentence: 'Pour l'application de l'alinéa 2 (1) c) de la Loi, la personne autorisée à prescrire des timbres de fentanyl à un patient doit indiquer sur l'ordonnance que c'est la première ordonnance de timbres de fentanyl pour le patient si les exigences suivantes sont respectées :' - the citation is in alinéa (clause) form, 'l'alinéa 2 (1) c) de la Loi', which the generator does not extract."
+}

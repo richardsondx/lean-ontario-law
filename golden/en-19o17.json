@@ -1,0 +1,350 @@
+{
+ "group": "en-statutes",
+ "alias": "statute/19o17",
+ "sections": [
+  {
+   "context": "body",
+   "label": "1",
+   "subdivisions": 98,
+   "definedTerms": [
+    "active ingredient",
+    "consultant",
+    "cost of health care benefits",
+    "disease, injury or illness",
+    "health care benefits",
+    "insured person",
+    "joint venture",
+    "manufacture",
+    "manufacturer",
+    "opioid product",
+    "opioid-related disease, injury or illness",
+    "opioid-related wrong",
+    "person",
+    "practitioner",
+    "promote",
+    "type of opioid product",
+    "use or exposure",
+    "wholesaler"
+   ]
+  },
+  {
+   "context": "body",
+   "label": "2",
+   "subdivisions": 14,
+   "definedTerms": []
+  },
+  {
+   "context": "body",
+   "label": "2.1",
+   "subdivisions": 14,
+   "definedTerms": []
+  },
+  {
+   "context": "body",
+   "label": "3",
+   "subdivisions": 10,
+   "definedTerms": []
+  },
+  {
+   "context": "body",
+   "label": "4",
+   "subdivisions": 8,
+   "definedTerms": []
+  },
+  {
+   "context": "body",
+   "label": "4.1",
+   "subdivisions": 4,
+   "definedTerms": []
+  },
+  {
+   "context": "body",
+   "label": "5",
+   "subdivisions": 3,
+   "definedTerms": []
+  },
+  {
+   "context": "body",
+   "label": "6",
+   "subdivisions": 5,
+   "definedTerms": []
+  },
+  {
+   "context": "body",
+   "label": "7",
+   "subdivisions": 17,
+   "definedTerms": []
+  },
+  {
+   "context": "body",
+   "label": "8",
+   "subdivisions": 3,
+   "definedTerms": []
+  },
+  {
+   "context": "body",
+   "label": "9",
+   "subdivisions": 3,
+   "definedTerms": []
+  },
+  {
+   "context": "body",
+   "label": "10",
+   "subdivisions": 0,
+   "definedTerms": []
+  },
+  {
+   "context": "body",
+   "label": "11",
+   "subdivisions": 0,
+   "definedTerms": []
+  },
+  {
+   "context": "body",
+   "label": "12",
+   "subdivisions": 3,
+   "definedTerms": []
+  },
+  {
+   "context": "body",
+   "label": "13",
+   "subdivisions": 10,
+   "definedTerms": [
+    "proceeding"
+   ]
+  },
+  {
+   "context": "body",
+   "label": "14",
+   "subdivisions": 0,
+   "definedTerms": []
+  },
+  {
+   "context": "body",
+   "label": "15",
+   "subdivisions": 0,
+   "definedTerms": []
+  },
+  {
+   "context": "body",
+   "label": "16",
+   "subdivisions": 0,
+   "definedTerms": []
+  },
+  {
+   "context": "body",
+   "label": "17",
+   "subdivisions": 0,
+   "definedTerms": []
+  },
+  {
+   "context": "sch1",
+   "label": "1",
+   "subdivisions": 23,
+   "definedTerms": []
+  }
+ ],
+ "references": [
+  {
+   "site": "body:1",
+   "kind": "internal",
+   "target": "2"
+  },
+  {
+   "site": "body:1",
+   "kind": "internal",
+   "target": "2.1"
+  },
+  {
+   "site": "body:1",
+   "kind": "internal",
+   "target": "2"
+  },
+  {
+   "site": "body:1",
+   "kind": "internal",
+   "target": "2.1"
+  },
+  {
+   "site": "body:1",
+   "kind": "internal",
+   "target": "2"
+  },
+  {
+   "site": "body:1",
+   "kind": "internal",
+   "target": "2.1"
+  },
+  {
+   "site": "body:1",
+   "kind": "defref",
+   "term": "manufacturer"
+  },
+  {
+   "site": "body:1",
+   "kind": "defref",
+   "term": "manufacturer"
+  },
+  {
+   "site": "body:1",
+   "kind": "defref",
+   "term": "manufacturer"
+  },
+  {
+   "site": "body:1",
+   "kind": "defref",
+   "term": "manufacturer"
+  },
+  {
+   "site": "body:1",
+   "kind": "external",
+   "name": "Business Corporations Act"
+  },
+  {
+   "site": "body:3",
+   "kind": "internal",
+   "target": "2"
+  },
+  {
+   "site": "body:3",
+   "kind": "internal",
+   "target": "2.1"
+  },
+  {
+   "site": "body:4",
+   "kind": "internal",
+   "target": "2"
+  },
+  {
+   "site": "body:4",
+   "kind": "internal",
+   "target": "2.1"
+  },
+  {
+   "site": "body:4",
+   "kind": "defref",
+   "term": "opioid-related wrong"
+  },
+  {
+   "site": "body:4",
+   "kind": "internal",
+   "target": "1"
+  },
+  {
+   "site": "body:4",
+   "kind": "internal",
+   "target": "2"
+  },
+  {
+   "site": "body:4",
+   "kind": "internal",
+   "target": "2.1"
+  },
+  {
+   "site": "body:4",
+   "kind": "internal",
+   "target": "2"
+  },
+  {
+   "site": "body:4",
+   "kind": "internal",
+   "target": "2.1"
+  },
+  {
+   "site": "body:4",
+   "kind": "defref",
+   "term": "opioid-related wrong"
+  },
+  {
+   "site": "body:4",
+   "kind": "internal",
+   "target": "1"
+  },
+  {
+   "site": "body:5",
+   "kind": "internal",
+   "target": "2"
+  },
+  {
+   "site": "body:5",
+   "kind": "internal",
+   "target": "2.1"
+  },
+  {
+   "site": "body:6",
+   "kind": "internal",
+   "target": "11"
+  },
+  {
+   "site": "body:6",
+   "kind": "external",
+   "name": "Building a Strong Ontario Together Act (Budget Measures), 2023"
+  },
+  {
+   "site": "body:6",
+   "kind": "external",
+   "name": "Building a Strong Ontario Together Act (Budget Measures), 2023"
+  },
+  {
+   "site": "body:8",
+   "kind": "internal",
+   "target": "7"
+  },
+  {
+   "site": "body:8",
+   "kind": "internal",
+   "target": "7"
+  },
+  {
+   "site": "body:9",
+   "kind": "defref",
+   "term": "active ingredient"
+  },
+  {
+   "site": "body:9",
+   "kind": "internal",
+   "target": "1"
+  },
+  {
+   "site": "body:9",
+   "kind": "defref",
+   "term": "opioid product"
+  },
+  {
+   "site": "body:9",
+   "kind": "internal",
+   "target": "1"
+  },
+  {
+   "site": "body:10",
+   "kind": "internal",
+   "target": "2"
+  },
+  {
+   "site": "body:10",
+   "kind": "internal",
+   "target": "2.1"
+  },
+  {
+   "site": "body:12",
+   "kind": "internal",
+   "target": "2"
+  },
+  {
+   "site": "body:13",
+   "kind": "internal",
+   "target": "2"
+  },
+  {
+   "site": "body:13",
+   "kind": "internal",
+   "target": "11"
+  },
+  {
+   "site": "sch1:1",
+   "kind": "external",
+   "name": "Narcotic Control Regulations"
+  }
+ ],
+ "notes": "Opioid Damages and Health Care Costs Recovery Act, 2019. Covers: section, subsection, paragraph, subpara, clause, subclause, definition; a schedule (class 'schedule', 'Schedule 1') whose numbering restarts (sch1 has its own section 1 with 23 paragraph subdivisions); amendment history in footnoteLeft blocks after most sections (excluded); inline amendment credits at the ends of blocks (excluded). The 4 subsubclause and 2 subsubpara blocks in s.1 ARE counted as subdivisions under MODEL B2 as amended (Dec 8, 2026); the 2 equation blocks in s.1 (the market-share formulas) are not counted. A Pnote editorial note inside the definition of 'practitioner' (a future amendment striking out 'Veterinarians Act' and substituting 'Veterinary Professionals Act, 2024') was treated as editorial matter, not law text: no references were taken from it. This is ambiguous in MODEL.md, which never mentions Pnote. The definition block for 'promote' also names 'promotion'; the recorded term is the first quoted term, 'promote'. Sections 14 to 17 are 'Omitted' stubs and count as sections with 0 subdivisions. In s.1, the two 'where,' blocks are class subsection and are counted; in s.7 an unlabeled subsection-class continuation block ('the court may find each defendant...') is counted as a subdivision. References to subdivisions of the same section with no section number (e.g. 'clause (3) (b)', 'subsection (1)') were not recorded, mirroring MODEL R3, whose bare forms all carry a section number. References to Schedule 1 of this Act are recorded as internal with target 'sch1'. Named Acts listed inside the definition of 'health care benefits' were removed in the Dec 8, 2026 reconciliation: they carry no provision number, so they are not references under MODEL R2. RECONCILIATION (Dec 8, 2026): (1) Section 1 subdivisions 91 -> 98 under MODEL B2 as amended: my own block-by-block recount of s.1 gives def 18, paragraph 37, clause 4, subclause 14, subpara 11, subsection 8, subsubclause 4, subsubpara 2 = 98. Adding the 4 subsubclause and 2 subsubpara blocks to the old count of 91 gives 97; the one residual block, identified by elimination, is the paragraph-class block '(b) is not prohibited from prescribing a drug that is an opioid product' in the definition of 'practitioner', the block immediately after the Pnote editorial note inside that definition; it is named here for a coordinator ruling. (2) Removed 25 bare-mention external rows under MODEL R2 (no provision number): the 17 Acts named in the s.1 definitions (texts such as 'home and community care services under the Connecting Care Act, 2019' and 'is authorized under the Medicine Act, 1991, Dentistry Act, 1991, Nursing Act, 1991 or Veterinarians Act to prescribe...'); 'Class Proceedings Act, 1992' at ss.5, 12 (x2) and 13 ('under the Class Proceedings Act, 1992'); 'Limitations Act, 2002' x4 at s.6 ('is barred under the Limitations Act, 2002', 'held by a court to be barred under or extinguished by the Limitations Act, 2002'). (3) KEPT under the R2 exception (the citation carries a provision number in a form the generator does not record as external): the two 'Building a Strong Ontario Together Act (Budget Measures), 2023' rows at s.6. Exact source sentences: '(1.1) The following proceedings are not barred under the Limitations Act, 2002 or any other Act if they were commenced before the coming into force of subsection 7 (2) of Schedule 9 to the Building a Strong Ontario Together Act (Budget Measures), 2023 or within 15 years after it came into force:' and '(3) A proceeding described in subsection (1.1) for the recovery of the cost of health care benefits alleged to have been caused or contributed to by an opioid-related wrong is revived if the proceeding was dismissed before the coming into force of subsection 7 (4) of Schedule 9 to the Building a Strong Ontario Together Act (Budget Measures), 2023 merely because it was held by a court to be barred under or extinguished by the Limitations Act, 2002 or any other Act.' (4) Generator-only internal rows NOT added: each duplicates a citation already recorded once in this file, from a standalone 'subsection N (k)' sentence. The sentences are: s.1, definition of 'cost of health care benefits', clause (a) 'in relation to an action under subsection 2 (1)' and clause (b) 'in relation to an action under subsection 2.1 (1)', and the same pair in the definition of 'health care benefits' (the list form in the definition of 'opioid-related wrong', 'in an action under subsection 2 (1) or 2.1 (1)', is recorded once for each number and is not duplicated); s.4 '(a) those defendants jointly breached a duty or obligation described in the definition of \"opioid-related wrong\" in subsection 1 (1)' and the same sentence in s.4 (2); s.5 '(b) under subsection 2 (1); or (c) under subsection 2.1 (1).'; s.6, the two Schedule 9 sentences quoted in (3) (the generator records them as internal target 7, x4); s.8 '(4) In an action or proceeding described in subsection (2), the court may apportion liability and order contribution among each of the defendants in accordance with the considerations listed in subsection 7 (3).'; s.9 '(0.a) prescribing active ingredients for the purposes of the definition of \"active ingredient\" in subsection 1 (1)' and '(a) prescribing drugs for the purposes of clause (a) of the definition of \"opioid product\" in subsection 1 (1)'; s.12 'commence an action under subsection 2 (1)'; s.13 '(a) in relation to an action under subsection 2 (1), including an action commenced under the Class Proceedings Act, 1992'."
+}

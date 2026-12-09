@@ -1,0 +1,8 @@
+PASS en-060579.json (regulation/060579): 32 sections, 52 references
+PASS en-19o17.json (statute/19o17): 20 sections, 40 references
+PASS en-200663.json (regulation/200663): 17 sections, 18 references
+PASS en-90e02-pair.json (statute/90e02): 0 sections, 0 references
+PASS en-90f32.json (statute/90f32): 35 sections, 17 references
+PASS fr-160305.json (reglement/160305): 7 sections, 12 references
+PASS fr-90i12.json (loi/90i12): 8 sections, 5 references
+golden: 7/7 pass

@@ -1,0 +1,6 @@
+name = "lean-ontario-law"
+version = "0.1.0"
+defaultTargets = ["OnLaw"]
+
+[[lean_lib]]
+name = "OnLaw"

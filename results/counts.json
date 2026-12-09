@@ -1,0 +1,42 @@
+{
+ "instruments": {
+  "en-statutes": 857,
+  "en-regulations": 2227,
+  "fr-statutes": 857,
+  "fr-regulations": 1587
+ },
+ "sections": 136170,
+ "sectionsByLang": {
+  "en": 72354,
+  "fr": 63816
+ },
+ "subdivisions": 778742,
+ "internalRefs": 128462,
+ "externalRefs": 61955,
+ "defRefs": 3085,
+ "tableRefs": {
+  "internal": 17165,
+  "external": 1445,
+  "defRefs": 75,
+  "total": 18685
+ },
+ "faults": {
+  "internal": 12178,
+  "external": 12566,
+  "defRefs": 1132,
+  "duplicates": 381,
+  "externalBreakdown": {
+   "notInIndex": 12566
+  }
+ },
+ "excluded": [
+  [
+   "fr-statutes",
+   "loi/12m02",
+   "doc not fetched"
+  ]
+ ],
+ "yblocksSkipped": 38529,
+ "divergences": 4293,
+ "shards": 79
+}
