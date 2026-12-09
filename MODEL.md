@@ -273,4 +273,8 @@ carries the structure. The generator's reading:
   each language, external and definition references 100
   percent), in results/precision.json. Recall is not measured
   and is not claimed (B6 and the pattern coverage are the
-  known recall limits).
+  known recall limits). One caveat on this measurement: the
+  sample was judged under the definition-reference rule as it
+  stood before the close-out R7 tightening removed 336 of
+  3,421 definition references; the README's Results section
+  states that caveat, and it applies to this note.

@@ -273,13 +273,23 @@ check at `tools/check-golden.py`.
   consolidations are current to November 27, 2026, the currency
   date the API itself reports.
 - Catalogue notes: the e-Laws browse index counts documents,
-  not distinct instruments. It reports 858 English statute hits;
-  the distinct English statutes are 857 (every statute appears
-  twice in the enumeration). The French catalogue lists the
-  same 857 statutes. For regulations the languages genuinely
-  differ: 2,227 English, 1,587 French. About 640 regulations
-  are published in English only. That gap is Ontario's, and it
-  is stated here rather than smoothed over.
+  not distinct instruments, and its two languages enumerate
+  differently. The English browse search reports a total of
+  858 statute hits, but the aggregation buckets it returns
+  list every statute twice: the enumeration as recorded in
+  `src-data/catalogue.json` holds 1,714 entries, which
+  collapse to 857 distinct statutes. The reported total of
+  858 and the 857 distinct statutes the buckets return differ
+  by one; the recorded enumeration does not settle which
+  statute, if any, the extra hit represents. The French
+  catalogue lists 858 statutes, each once: the same 857
+  statutes as the English catalogue, plus one French-only
+  statute. One of the 858 (loi/12m02, next bullet) could not
+  be fetched, so 857 French statutes are in the corpus. For
+  regulations the languages genuinely differ: 2,227 English,
+  1,587 French. About 640 regulations are published in
+  English only. That gap is Ontario's, and it is stated here
+  rather than smoothed over.
 - One exclusion: the French version of the Major-General Sir
   Isaac Brock Day Act, 2012 (catalogue alias loi/12m02) is
   listed in the French catalogue, but the official API returns
@@ -361,6 +371,12 @@ check at `tools/check-golden.py`.
   the corpus's block rules. The attribution rule for reprints
   (MODEL.md T4) is therefore tested by the model audit's
   sampling, not by a golden case. The search is recorded in
+  golden/README.md.
+- The golden corpus also has no case for a schedule heading
+  classed `footnote-e` (MODEL.md B3's old-regulation case):
+  none of the hand-writable instruments chosen for the corpus
+  has one, and it was not found at hand-writable size in the
+  regulations surveyed. The gap is recorded in
   golden/README.md.
 - English/French divergence is structural only. Whether the
   two versions mean the same thing is not checked.

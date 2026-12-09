@@ -187,3 +187,71 @@ completion predicate, per unit:
   between the two languages' extractions as well as legal
   difference. A divergence row is a candidate, not a
   verdict; the caution is printed in the README.
+
+## Post-push verification and Neon judge addendum, Dec 9, 2026
+
+This section was appended after the push, in a
+documentation-only remedy commit. No count, fault list, or
+generated file changed.
+
+- Unit 7, verified after the push: the push carried the
+  content commit rebased onto the repo's stub initial commit
+  as e2317b5 ("Lean Ontario Law: Ontario consolidated law
+  formalized in Lean 4"). After the push, remote HEAD
+  e2317b5fc40ebd77fd6d074cee07a8799d7a9cce was verified
+  equal to local HEAD by `git ls-remote` against
+  git@ssh.github.com:richardsondx/lean-ontario-law.git,
+  done by the parent agent at push time. The GitHub page
+  for richardsondx/lean-ontario-law shows the rendered
+  README. Unit 7's two clauses are therefore evidenced
+  after the fact, not only asserted inside the pre-push
+  commit, where the judge record above could only rule
+  the unit PENDING-PUSH.
+- Unit 5, branding evidence: the asset files committed
+  under assets/ are flag.svg (the flag of Ontario at its
+  1:2 proportions, source: Wikimedia Commons,
+  File:Flag of Ontario.svg, public domain), flag.png (the
+  flag rendered as a raster), banner.svg and banner.png
+  (the social banner, 1280 by 640, the flag over a clean
+  text wordmark), and favicon.svg (the small mark, the
+  flag's geometry). The README's Branding section lists
+  them; the verifier's seven items above did not cover
+  assets/, and this listing is the record for the unit.
+- Unit 4, the basis of the no-extra-axioms claim, stated
+  exactly: the shard theorems are proved by plain
+  `decide`; the tree grep recorded in item 5 found no
+  `sorry` and no `native_decide`; and no `#print axioms`
+  run over the shards is recorded. The claim therefore
+  rests on `decide` adding no axioms beyond core Lean,
+  not on a recorded axiom audit of the shards.
+- MODEL.md precision caveat: the README's Results section
+  discloses the close-out R7 caveat on the precision
+  sample (the sample's definition stratum was judged
+  under the earlier, wider definition-reference rule,
+  before the R7 tightening removed 336 references).
+  MODEL.md's precision note now cross-references that
+  caveat; the cross-reference is the only MODEL.md change
+  in this remedy, and no rule changed.
+- The Neon judge's scoped dissent: an independent outside
+  judge (google/gemini-4-neon on OpenRouter, a different
+  model family from the builders, verifier, and judge of
+  this repo) reviewed the five record documents and ruled
+  DISSENT, scoped to the close-out completion verdict. Its
+  four grounds were record defects, all remediable in
+  documentation: the Unit 8 rationale in this file
+  overclaimed that both recorded golden gaps are named in
+  the README limits (only the T4 reprinted-schedule gap
+  was; the footnote-e schedule-heading gap was not, and
+  is now added to the README limits by this remedy); the
+  README's Catalogue notes carried an arithmetic and
+  statute-count contradiction (now rewritten from the
+  recorded catalogue data, in this remedy); Unit 7 was
+  attested inside the pre-push commit rather than verified
+  after the push (recorded above); and Unit 5 had no
+  verifier evidence in this record (recorded above). The
+  judge confirmed that the core generated counts, the
+  fault-list consistency, and both required cautions are
+  internally consistent, and no count or fault list was
+  impugned. The full verdict is filed outside this repo
+  at ~/workspace/neon-judge-ontario-alberta-2026-12-09.md
+  in the program workspace.
