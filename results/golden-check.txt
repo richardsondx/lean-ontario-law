@@ -6,3 +6,12 @@ PASS en-90f32.json (statute/90f32): 35 sections, 17 references
 PASS fr-160305.json (reglement/160305): 7 sections, 12 references
 PASS fr-90i12.json (loi/90i12): 8 sections, 5 references
 golden: 7/7 pass
+PASS fix-classes/class1-trailing-name-en-98h28-s56.json (statute/98h28): 3 scoped references
+PASS fix-classes/class2-lead-in-grant-regulation-en-150196-s3.json (regulation/150196): 16 scoped references
+PASS fix-classes/class2-lead-in-grant-regulation-en-160216-s3.json (regulation/160216): 16 scoped references
+PASS fix-classes/class3-defined-name-ade-regulation-en-150196-s1.json (regulation/150196): 6 scoped references
+PASS fix-classes/class4-cited-document-compensation-directive-en-160485-s7.json (regulation/160485): 42 scoped references
+PASS fix-classes/class5-cross-context-en-90e02-sch1-s11.json (statute/90e02): 10 scoped references
+PASS fix-classes/control-fault-canary-en-90e19-s179.json (statute/90e19): 3 scoped references
+PASS fix-classes/control-internal-en-160485-s5.json (regulation/160485): 1 scoped references
+fix-classes: 8/8 pass
