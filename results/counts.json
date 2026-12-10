@@ -5,28 +5,28 @@
   "fr-statutes": 857,
   "fr-regulations": 1587
  },
- "sections": 136170,
+ "sections": 137426,
  "sectionsByLang": {
-  "en": 72354,
-  "fr": 63816
+  "en": 72988,
+  "fr": 64438
  },
- "subdivisions": 778742,
- "internalRefs": 128462,
- "externalRefs": 61955,
+ "subdivisions": 779210,
+ "internalRefs": 137727,
+ "externalRefs": 70412,
  "defRefs": 3085,
  "tableRefs": {
-  "internal": 17165,
-  "external": 1445,
+  "internal": 17271,
+  "external": 1688,
   "defRefs": 75,
-  "total": 18685
+  "total": 19034
  },
  "faults": {
-  "internal": 12178,
-  "external": 12566,
+  "internal": 8756,
+  "external": 16405,
   "defRefs": 1132,
   "duplicates": 381,
   "externalBreakdown": {
-   "notInIndex": 12566
+   "notInIndex": 16405
   }
  },
  "excluded": [
@@ -37,6 +37,6 @@
   ]
  ],
  "yblocksSkipped": 38529,
- "divergences": 4293,
- "shards": 79
+ "divergences": 3987,
+ "shards": 81
 }

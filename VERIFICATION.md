@@ -314,3 +314,134 @@ generated file changed.
   planned; when it lands, the references will be extracted
   again and every list recounted, and that recount will be
   recorded here.
+
+## Reader-feedback fix, Dec 9, 2026
+
+The generator fix announced in the section above has landed.
+This section records the fix run's own numbers; the earlier
+sections stand as written for the extraction they describe.
+
+- The fix, by class (generator: tools/generate.py; rules:
+  MODEL.md R9, R10, R11, R3 as restated, B7, T4):
+  1. Name scope across lists and lead-ins: a trailing or
+     leading instrument name governs every citation in its
+     list, including subsection lists whose numbers carry
+     their own designators ("subsections 123 (1), 128 (7)
+     and 151 (2) of the «Highway Traffic Act»"), lead-ins
+     that name a defined name once with bare list items
+     after it (the grant regulation lists in O. Reg. 196/15
+     and O. Reg. 216/16, s. 3), and "of the Act" list and
+     range forms inside regulations.
+  2. Defined-name layer: a short name the citing instrument
+     itself defines as another instrument resolves to that
+     instrument ("grant regulation" to Ontario Regulation
+     195/15, "the A.D.E. regulation" to Ontario Regulation
+     197/15); a fixed list of generic short names ("du
+     Code", "of the Code", "the General Regulation", the
+     year regulations, "the old Act", "the former Act",
+     "the Federal Regulation", "that Act", "ce règlement",
+     "the Agreement", and kin) is recorded external under
+     the name as written.
+  3. Missed targets: (a) MODEL R3 restated: a bare citation
+     resolves against the whole instrument when its own
+     context lacks the label (the body first, then contexts
+     in document order); the reason is the review's count of
+     1,190 cross-context rows in the old list, and it is
+     recorded in MODEL.md. (b) The code instruments'
+     intermediate Section level is indexed (a label with
+     four or more dotted components carries its prefixes of
+     two or more components as label-only sections).
+     (c) A subsection-class block that opens with a section
+     label opens that section (O. Reg. 135/98 s. 5).
+     (d) Reprinted instruments' articles are indexed in
+     their schedule context (article headings inside a
+     schedule open sections there). (e) The not-yet-in
+     force interaction (MODEL B5) is now disclosed in
+     MODEL.md and in the README limits, with the Veterinary
+     Professionals Act, 2024 example (in-force s. 100 citing
+     the Act's own not-yet-in-force s. 93).
+  4. Cited-document class: zoning by-laws, Ministry
+     publications, the Rules of Civil Procedure, and any
+     document an instrument defines by title (the Treasury
+     Board Compensation Directive is the golden case) are
+     recorded as external-class cited-document records,
+     never as internal citations.
+- Golden corpus: the existing checker command
+  (python3 tools/check-golden.py) now also runs the scoped
+  cases in golden/fix-classes/. Result on the fixed
+  generator: old corpus 7 of 7 pass; scoped cases 8 of 8
+  pass, including both controls: the genuine internal
+  citation in O. Reg. 485/16 s. 5 stays internal and
+  resolving, and the EPA s. 179 (2) citations to repealed
+  s. 178 stay internal faults.
+- Regeneration and rebuild: all data regenerated from the
+  cached source with the fixed generator
+  (python3 tools/generate.py all), then every shard rebuilt
+  sequentially (sh tools/build-all.sh). New counts
+  (results/counts.json): 5,528 instruments; 137,426
+  sections (72,988 English, 64,438 French); 779,210
+  subdivisions; 211,224 extracted references (137,727
+  internal, 70,412 external, 3,085 definition references);
+  19,034 table references in their own class. Faults:
+  internal 8,756 (was 12,178); external 16,405 (was
+  12,566; the rise is the moved citations, recorded
+  external under names that do not resolve); definition
+  references 1,132 (unchanged); duplicates 381
+  (unchanged); divergences 3,987 rows (was 4,293). Shards:
+  81 (was 79). Build result: see the build record below in
+  this section's closing note.
+- Extraction precision on the new extraction, same method
+  as results/precision.json used before (stratified sample
+  of 200, 40 per stratum, judged by hand from the citing
+  text; tools/precision.py): fresh seed 20261219. Overall
+  96.5 percent (193 of 200), against 97.0 percent on the
+  earlier generator's sample (seed 20261208). By stratum:
+  English internal 85.0 percent, French internal 97.5
+  percent, English external 100 percent, French external
+  100 percent, definition references 100 percent. The
+  English internal stratum of this draw landed on more of
+  the remaining list forms; the false positives are named
+  in the README.
+- Fault-list composition, measured directly on the new
+  list (tools/measure_faults.py): a seeded sample of 200
+  rows from the new internal fault list (seed 20261220;
+  the list has 8,756 rows), each row joined to its citing
+  text and classified by hand. Genuine dangling references:
+  4 of 200 (2.0 percent). Still-misread external or
+  cited-document citations: 177 of 200 (88.5 percent),
+  concentrated in the longest list forms (mixed subsection
+  lists with bracketed continuations, ranges inside a
+  named list, clause forms, name-first lists, French "de
+  la Loi" lead-in lists, lower-case zoning by-laws).
+  Targets that exist but were missed: 15 of 200 (7.5
+  percent), mostly convention articles whose headings
+  carry a title after the number and code levels inside
+  schedule contexts. Unclear: 4 of 200 (2.0 percent).
+  Scaled to the list, the genuine count is roughly 175
+  rows, most of them historical self-references to a
+  section "as it read" before an amendment. This sample is
+  the number the README publishes as what the new list
+  contains.
+- Inverse problem, re-checked with the review's method on
+  the new data (tools/measure_inverse.py): the pool of
+  resolved internal citations whose recorded text attaches
+  the cited number to an instrument name shrank from 1,805
+  to 1,045. A seeded sample of 100 (seed 20261221), judged
+  against the text: 29 misresolved, 68 fine, 3 unclear.
+  The new floor is therefore about 300 misresolved
+  citations in the pool (1,045 scaled by 29 percent), and
+  about 230 of them have no external record beside them
+  (22 of the 29 misresolved rows had no external twin).
+  The old floor was about 1,600 misresolved and about
+  1,400 never checked. The floor is still a floor: names
+  outside the recorded text cannot be counted this way.
+- Canary: the Environmental Protection Act, s. 179 (2),
+  citations to repealed s. 178 still appear in the new
+  internal fault list (3 rows at body:179, target 178), and
+  the Social Contract Act, 1993, s. 49 rows still appear
+  (14 rows at body:49, targets 42 to 46). Both verified in
+  results/faults-internal.csv after regeneration.
+- Build record: library and all shards rebuilt with
+  sh tools/build-all.sh, one shard at a time; the PASS
+  lines are in results/build-log.txt as regenerated by the
+  build (81 shards, 81 PASS lines).

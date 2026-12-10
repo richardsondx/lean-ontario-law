@@ -29,7 +29,7 @@ consolidated law as HTML with no tagged references, so the
 references here are extracted from the text by documented
 patterns. The Lean theorems prove the fault lists are exact for
 the extracted data. The extraction itself is measured, not
-proved: a hand-judged sample puts its precision at 97.0 percent
+proved: a hand-judged sample puts its precision at 96.5 percent
 (see Results). Nothing in this repo blurs that line.
 
 ## What was formalized
@@ -41,21 +41,21 @@ machine-readable counts: [results/counts.json](results/counts.json).
 - Instruments: 5,528
   - English: 857 statutes, 2,227 regulations
   - French: 857 statutes, 1,587 regulations
-- Sections: 136,170 (72,354 English, 63,816 French). A section's
+- Sections: 137,426 (72,988 English, 64,438 French). A section's
   identity is its part or schedule context plus its label, and a
   combined or ranged label ("69-76", "12.1.1 à 12.1.6",
   "8 et 9") is split into the individual designations it covers,
   in both languages, before any count or comparison (MODEL.md
   rule I2).
-- Subdivisions: 778,742 (subsections, paragraphs, subparagraphs,
+- Subdivisions: 779,210 (subsections, paragraphs, subparagraphs,
   clauses, subclauses, sub-subdivisions, and definitions)
-- Cross-references extracted and checked: 193,502
-  - Internal (same instrument): 128,462
-  - External (another instrument): 61,955
+- Cross-references extracted and checked: 211,224
+  - Internal (same instrument): 137,727
+  - External (another instrument): 70,412
   - Definition references: 3,085
 - References inside tables are a class of their own, counted
-  separately and never mixed into the classes above: 18,685
-  (17,165 internal, 1,445 external, 75 definition references),
+  separately and never mixed into the classes above: 19,034
+  (17,271 internal, 1,688 external, 75 definition references),
   listed in [results/table-refs.csv](results/table-refs.csv).
 
 ## How the checking works
@@ -116,7 +116,7 @@ Three layers, in order.
      other's, computed after combined labels are split in both
      languages
 
-Generated Lean is sharded: 79 files under `Gen/`, grouped so
+Generated Lean is sharded: 81 files under `Gen/`, grouped so
 each file checks on a machine with about 6 GB of memory.
 `tools/build-all.sh` builds the library, then checks one shard
 at a time.
@@ -126,7 +126,9 @@ at a time.
 Faults the kernel-proved checks found, both languages combined.
 Read the extraction note before quoting any of these numbers:
 the theorems are exact for the extracted references, and the
-extraction is 97.0 percent precise on a hand-judged sample.
+extraction is 96.5 percent precise on a hand-judged sample
+(the fresh sample drawn after the Dec 9, 2026 fix run; the
+measurement before it was 97.0 percent).
 That figure is precision over all extracted references. It is
 not the noise rate inside any one fault list: a wrong
 extraction is far more likely to fail to resolve than to land
@@ -166,10 +168,70 @@ below.
   again and every list recounted. Until then, quote 12,178
   as unresolved extracted citations, not as defects in the
   law.
-- External references not resolving: 12,566 (English 6,208,
-  French 6,358). Every one is in the single class "named
+
+  Fix run, Dec 9, 2026. The generator fix the paragraph above
+  announced has landed, and every number in this repo was
+  regenerated from the same cached source and rebuilt. The
+  generator now gives an instrument name scope over the whole
+  list it leads or trails, resolves the short and defined
+  names an instrument gives its own citations ("the grant
+  regulation", "the A.D.E. regulation", "du Code", and kin),
+  records citations of non-legislative documents (zoning
+  by-laws, Ministry publications, the Rules of Civil
+  Procedure, documents an instrument defines by title) as
+  external cited-document records, and checks a bare citation
+  against the whole instrument when its own context does not
+  carry the label (MODEL.md rules R9, R10, R11, and R3 as
+  restated). The section index also carries the code
+  instruments' intermediate Section level, sections whose
+  opening block is classed as a subsection, and the articles
+  of reprinted instruments in their schedule context. The
+  scoped golden corpus for these classes is in
+  golden/fix-classes/ (8 cases, all passing, including the
+  two controls below).
+
+  New headline: internal references pointing nowhere: 8,756
+  (English 4,688, French 4,068; regulations 6,395, statutes
+  2,361), down from 12,178. What the new list contains was
+  measured directly, the same way as before: a seeded random
+  sample of 200 rows from the new list (seed 20261220), each
+  row read against its citing text and classified by hand
+  (results/fault-sample.csv, results/fault-verdicts.json,
+  tools/measure_faults.py). On that sample: about 88 percent
+  of the rows are still citations of another instrument or
+  document read as internal, now concentrated in the longest
+  list forms (mixed subsection lists whose continuations are
+  bracketed numbers alone, ranges inside a named list, clause
+  forms, lists that name the instrument first, and French
+  lists led by "de la Loi"); about 8 percent point at
+  sections present in the same instrument but still missed
+  (convention articles whose headings carry a title after
+  the number, and code levels inside schedule contexts);
+  about 2 percent, roughly 175 rows, are genuine dangling
+  references, most of them historical self-references to a
+  section "as it read" before an amendment; and about 2
+  percent are unclear from the recorded text. The two
+  verified defects from the earlier account are still on the
+  list, unchanged: the Environmental Protection Act,
+  s. 179 (2), citing repealed s. 178 (3 rows), and the Social
+  Contract Act, 1993, s. 49, citing ss. 42 to 46 (14 rows).
+  The fix removed the classes it targeted; the list that
+  remains is smaller and is now mostly the next tier of list
+  forms, and it should be quoted the same way as before: as
+  unresolved extracted citations, with the composition above,
+  not as defects in the law. External references not
+  resolving rose to 16,405, on purpose: citations the earlier
+  extraction read as internal are now recorded external under
+  the name as written, and a name that is generic, anaphoric,
+  federal, or a document does not resolve against an index
+  of Ontario statutes.
+- External references not resolving: 16,405 (English 8,715,
+  French 7,690). Every one is in the single class "named
   instrument not in the Ontario index". Most are not errors in
-  the law:
+  the law (the class sizes below were measured on the earlier
+  extraction and are kept as its account; the fix run moved
+  citations between classes, and the dated section above
+  states the new totals):
   - instruments cited by a generic name that cannot resolve:
     the grant regulations cited as "règlement sur les
     subventions" or "grant regulation" (1,883), the former Act
@@ -205,11 +267,11 @@ Executable checks found:
   designations with those restart artefacts, and the split
   is printed here so the headline is not read as 381 plain
   duplicates.
-- English/French structural divergence rows: 4,293
-  - section present in English only: 188
+- English/French structural divergence rows: 3,987
+  - section present in English only: 189
   - section present in French only: 185
-  - internal reference target in English only: 1,612
-  - internal reference target in French only: 1,662
+  - internal reference target in English only: 1,344
+  - internal reference target in French only: 1,623
   - instrument with no counterpart in the other language: 646
     (642 English regulations with no French version, the
     Major-General Sir Isaac Brock Day Act, 2012 whose French
@@ -220,30 +282,32 @@ A divergence row is a candidate, not a verdict. Some rows are
 numbering or form differences between the two consolidations.
 Each row names the instrument and the section, so a reader can
 check it against the official text. One composition fact
-belongs with the headline: 3,274 of the 4,293 rows (76
+belongs with the headline: 2,967 of the 3,987 rows (74
 percent) are internal-reference targets present in one
 language only. Ontario's references are extracted by pattern
 from untagged text in both languages, so that class measures
 pattern-extraction asymmetry between the two extractions as
-well as legal difference, and the 4,293 should not be quoted
-as 4,293 differences between the versions without it.
+well as legal difference, and the 3,987 should not be quoted
+as 3,987 differences between the versions without it.
 
-Extraction precision, measured on the final generator: a
-stratified random sample of 200 extracted citations (seed
-20261208; 40 each of English internal, English external, French
-internal, French external, and 40 definition references across
-both languages) was read in context and judged by hand. 194 of
-200 were true positives: 97.0 percent. By stratum: English
-internal 92.5 percent, French internal 92.5 percent, English
-external 100 percent, French external 100 percent, definition
-references 100 percent. The false positives cluster in the
-classes named in the internal-fault note above. One later
-tightening: at close-out the definition-reference class lost
-the references whose own words place the definition in
-another instrument (MODEL.md R7; 336 references), a class the
-sample's definition stratum had judged under the earlier,
-wider rule, so the measured precision stands for the final
-patterns with that stated exception. The sample is
+Extraction precision, measured on the generator after the
+Dec 9, 2026 fix run: a fresh stratified random sample of 200
+extracted citations (seed 20261219; 40 each of English
+internal, English external, French internal, French
+external, and 40 definition references across both
+languages) was read in context and judged by hand. 193 of
+200 were true positives: 96.5 percent. By stratum: English
+internal 85.0 percent, French internal 97.5 percent, English
+external 100 percent, French external 100 percent,
+definition references 100 percent. The earlier measurement
+on the earlier generator (seed 20261208) was 97.0 percent
+overall with internal at 92.5 percent in each language; the
+two samples are different draws, and this draw's English
+internal stratum happened to land on more of the remaining
+list forms named in the fix-run section above (a list of
+another Act's sections in a survey-methods regulation, a
+zoning by-law cited in lower case, a fee list of the
+enabling Act's sections). The sample is
 in [results/precision-sample.csv](results/precision-sample.csv);
 the verdicts are in
 [results/precision-verdicts.json](results/precision-verdicts.json);
@@ -347,7 +411,7 @@ check at `tools/check-golden.py`.
   the source. The federal build's source tags its references;
   Ontario's does not, and no Ontario XML corpus of the
   consolidated law is published. The proved layer is exact for
-  the extracted data; the extraction is measured at 97.0
+  the extracted data; the extraction is measured at 96.5
   percent precision and its false-positive classes are named
   in Results. Recall is not measured: citations in forms the
   patterns do not cover are simply absent, and no count here
@@ -366,22 +430,37 @@ check at `tools/check-golden.py`.
   instrument read as internal passes the internal check
   whenever the citing instrument happens to carry the same
   section number, and the real citation is then never
-  checked as external. A floor can be measured: about 1,600
-  of the resolved internal citations carry an instrument
-  name attached to the citation in the recorded text and look
-  misresolved on sampling, and about 1,400 of those have no
-  external record beside them. Citations whose name sits
-  outside the recorded text cannot be counted this way, so
-  the true total is larger than the floor by an amount this
-  method cannot bound.
+  checked as external. A floor can be measured, and it was
+  re-measured after the Dec 9, 2026 fix run with the same
+  method as the first measurement (from the resolved
+  internal citations, the pool whose recorded text attaches
+  the cited number to an instrument name; a seeded sample
+  of 100 from that pool, seed 20261221, judged against the
+  text; tools/measure_inverse.py). The pool shrank from
+  1,805 to 1,045 citations, and the floor with it: about
+  300 of the pool look misresolved on sampling (29 of 100),
+  and about 230 of those have no external record beside
+  them. The first measurement's floor was about 1,600
+  misresolved and about 1,400 with no external record.
+  Citations whose name sits outside the recorded text
+  cannot be counted this way, so the true total is still
+  larger than the floor by an amount this method cannot
+  bound.
 - Table text carries no structure. References inside tables
-  are extracted as their own class (18,685, listed in
+  are extracted as their own class (19,034, listed in
   results/table-refs.csv) and are not checked in Lean and not
   mixed into the main classes.
 - Not-yet-in-force text is excluded. Blocks the source marks
   as future replacement text (38,529 blocks) are skipped, so
   the corpus describes the law in force in the consolidation,
-  not amendments waiting to commence.
+  not amendments waiting to commence. One interaction of
+  this rule produces a fault row that is neither a drafting
+  defect nor an extraction error: an in-force section that
+  cites a not-yet-in-force section of the same Act faults,
+  because the target is excluded. Example: the Veterinary
+  Professionals Act, 2024, s. 100 (in force) cites the Act's
+  own s. 93, which sits in a Part that is not yet in force
+  (MODEL.md rule B5).
 - The definition check is local scope: a term defined in the
   enabling Act and used in its regulations counts as a fault
   (1,132). The federal build later added an Act-family scope

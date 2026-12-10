@@ -377,3 +377,11 @@ carries the structure. The generator's reading:
   stood before the close-out R7 tightening removed 336 of
   3,421 definition references; the README's Results section
   states that caveat, and it applies to this note.
+  Re-measured after the reader-feedback fix (Dec 9, 2026)
+  on a fresh sample of the same size and method (seed
+  20261219): 96.5 percent overall (English internal 85.0
+  percent, French internal 97.5 percent, external and
+  definition references 100 percent), in
+  results/precision.json, which now holds the new
+  measurement; the earlier figures stand in the README's
+  Results section as the earlier generator's account.

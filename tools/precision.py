@@ -20,7 +20,7 @@ The seed is fixed, so the sample is reproducible.
 import csv, json, os, random, sys
 
 ROOT = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..")
-SEED = 20261208
+SEED = 20261219
 PER_STRATUM = 40
 
 def sample():
