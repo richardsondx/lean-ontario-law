@@ -1,12 +1,9 @@
-Lean Ontario Law: verification build, Dec 8, 2026 (close-out run).
+Lean Ontario Law: verification build, Dec 9, 2026 (reader-feedback fix run).
 Library: lake build OnLaw, Build completed successfully.
 Shards: each Gen/*.lean checked with `lake env lean`, exit 0.
-Gen/en-statutes-03.lean failed once under memory contention with
-a parallel build on the shared machine (no error output, process
-killed) and passed on a solo re-run; its PASS line below is from
-that re-run. The run was resumed after two service restarts; the
-PASS lines are the union of the sequential runs, one per shard.
-
+The build driver was interrupted once by the host after 76 shards;
+the remaining 5 shards were checked right after, in the same
+sequence and with the same command. No shard failed.
 PASS Gen/en-regulations-01.lean
 PASS Gen/en-regulations-02.lean
 PASS Gen/en-regulations-03.lean
@@ -68,6 +65,7 @@ PASS Gen/fr-regulations-15.lean
 PASS Gen/fr-regulations-16.lean
 PASS Gen/fr-regulations-17.lean
 PASS Gen/fr-regulations-18.lean
+PASS Gen/fr-regulations-19.lean
 PASS Gen/fr-statutes-01.lean
 PASS Gen/fr-statutes-02.lean
 PASS Gen/fr-statutes-03.lean
@@ -86,4 +84,4 @@ PASS Gen/fr-statutes-15.lean
 PASS Gen/fr-statutes-16.lean
 PASS Gen/fr-statutes-17.lean
 PASS Gen/fr-statutes-18.lean
-BUILD-ALL DONE: 79 of 79 shards PASS, 0 FAIL
+PASS Gen/fr-statutes-19.lean
