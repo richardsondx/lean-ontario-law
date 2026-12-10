@@ -834,6 +834,7 @@ EXT_SUBLIST_PLAIN = {
 GENERIC_NAMES_EN = (r"(?:grant\s+regulation|general\s+regulation|"
                     r"federal\s+regulation|former\s+Act|old\s+Act|"
                     r"predecessor\s+regulation|former\s+regulation|"
+                    r"old\s+regulation|"
                     r"\d{4}\s+[Rr]egulation|Code|Agreement)")
 GENERIC_NAMES_FR = (r"(?:règlement\s+sur\s+les\s+subventions|"
                     r"règlement\s+général|règlement\s+fédéral|"
@@ -952,6 +953,12 @@ def extract_refs(rec, lang, name_index, units=None):
                            EXT_GENERIC[lang]):
                     targets = re.findall(NUM, m.group(1))
                     nm = m.group(m.lastindex)
+                    if (pat is EXT_GENERIC[lang]
+                            and nm.strip().lower() in defnames):
+                        continue  # a name this instrument itself
+                        # defines: the defined-name pass below
+                        # records it under the instrument it names,
+                        # not under the generic words
                 else:
                     targets = [m.group(1)]
                     nm = m.group(2)
