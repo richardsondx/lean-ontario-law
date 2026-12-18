@@ -1,0 +1,202 @@
+[
+  {
+    "id": "on-regulation-010287",
+    "revision": "560dff10283443a7f5847fc14bda3a6a9c0ccd5e",
+    "instrument": "regulation/010287",
+    "sections": {
+      "en": [
+        "1",
+        "2",
+        "3",
+        "4",
+        "5"
+      ],
+      "fr": [
+        "1",
+        "2",
+        "3",
+        "4",
+        "5"
+      ]
+    },
+    "estimatedRules": null,
+    "definitionClosure": null,
+    "status": "needs-reading",
+    "evidence": {
+      "en": "Gen/en-regulations-01.lean",
+      "fr": "Gen/fr-regulations-01.lean"
+    }
+  },
+  {
+    "id": "on-regulation-020278",
+    "revision": "560dff10283443a7f5847fc14bda3a6a9c0ccd5e",
+    "instrument": "regulation/020278",
+    "sections": {
+      "en": [
+        "1",
+        "2",
+        "3",
+        "4"
+      ],
+      "fr": [
+        "1",
+        "2",
+        "3",
+        "4"
+      ]
+    },
+    "estimatedRules": null,
+    "definitionClosure": null,
+    "status": "needs-reading",
+    "evidence": {
+      "en": "Gen/en-regulations-02.lean",
+      "fr": "Gen/fr-regulations-01.lean"
+    }
+  },
+  {
+    "id": "on-regulation-240163",
+    "revision": "560dff10283443a7f5847fc14bda3a6a9c0ccd5e",
+    "instrument": "regulation/240163",
+    "sections": {
+      "en": [
+        "1",
+        "2",
+        "3",
+        "4"
+      ],
+      "fr": [
+        "1",
+        "2",
+        "3",
+        "4"
+      ]
+    },
+    "estimatedRules": null,
+    "definitionClosure": null,
+    "status": "needs-reading",
+    "evidence": {
+      "en": "Gen/en-regulations-15.lean",
+      "fr": "Gen/fr-regulations-13.lean"
+    }
+  },
+  {
+    "id": "on-statute-90o02",
+    "revision": "560dff10283443a7f5847fc14bda3a6a9c0ccd5e",
+    "instrument": "statute/90o02",
+    "sections": {
+      "en": [
+        "1",
+        "2",
+        "3",
+        "4",
+        "5",
+        "6",
+        "6.1",
+        "7",
+        "8",
+        "9",
+        "10",
+        "11"
+      ],
+      "fr": [
+        "1",
+        "2",
+        "3",
+        "4",
+        "5",
+        "6",
+        "6.1",
+        "7",
+        "8",
+        "9",
+        "10",
+        "11"
+      ]
+    },
+    "estimatedRules": null,
+    "definitionClosure": null,
+    "status": "needs-reading",
+    "evidence": {
+      "en": "Gen/en-statutes-14.lean",
+      "fr": "Gen/fr-statutes-14.lean"
+    }
+  },
+  {
+    "id": "on-regulation-020371",
+    "revision": "560dff10283443a7f5847fc14bda3a6a9c0ccd5e",
+    "instrument": "regulation/020371",
+    "sections": {
+      "en": [
+        "1"
+      ],
+      "fr": [
+        "1"
+      ]
+    },
+    "estimatedRules": null,
+    "definitionClosure": null,
+    "status": "needs-reading",
+    "evidence": {
+      "en": "Gen/en-regulations-02.lean",
+      "fr": "Gen/fr-regulations-01.lean"
+    }
+  },
+  {
+    "id": "on-regulation-060552",
+    "revision": "560dff10283443a7f5847fc14bda3a6a9c0ccd5e",
+    "instrument": "regulation/060552",
+    "sections": {
+      "en": [
+        "1",
+        "2",
+        "3",
+        "4"
+      ],
+      "fr": [
+        "1",
+        "2",
+        "3",
+        "4"
+      ]
+    },
+    "estimatedRules": null,
+    "definitionClosure": null,
+    "status": "needs-reading",
+    "evidence": {
+      "en": "Gen/en-regulations-04.lean",
+      "fr": "Gen/fr-regulations-03.lean"
+    }
+  },
+  {
+    "id": "on-regulation-050522",
+    "revision": "560dff10283443a7f5847fc14bda3a6a9c0ccd5e",
+    "instrument": "regulation/050522",
+    "sections": {
+      "en": [
+        "1",
+        "2",
+        "3",
+        "4",
+        "5",
+        "6",
+        "7"
+      ],
+      "fr": [
+        "1",
+        "2",
+        "3",
+        "4",
+        "5",
+        "6",
+        "7"
+      ]
+    },
+    "estimatedRules": null,
+    "definitionClosure": null,
+    "status": "needs-reading",
+    "evidence": {
+      "en": "Gen/en-regulations-03.lean",
+      "fr": "Gen/fr-regulations-02.lean"
+    }
+  }
+]
