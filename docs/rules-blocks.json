@@ -1,0 +1,18 @@
+[
+  {
+    "id": "on-esa-20-2",
+    "slug": "ontario",
+    "repo": "lean-ontario-law",
+    "code": "ESA",
+    "title": "Employment Standards Act, 2000 · s. 20(2)",
+    "anchor": "body:20(2)",
+    "languages": [
+      "en",
+      "fr"
+    ],
+    "file": "docs/esa-20-2.json",
+    "sha256": "205f331daf697e361a8bcd09dbf59e11d9d78e607534f48c39afea5ed48e3075",
+    "revision": "560dff10283443a7f5847fc14bda3a6a9c0ccd5e",
+    "review": "Include schedule context, paired e-Laws versions and exceptions. Changes to generators require maintainer regeneration. Track Building Code differences separately."
+  }
+]
