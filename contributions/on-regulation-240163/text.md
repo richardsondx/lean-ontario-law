@@ -2,17 +2,17 @@
 
 **Text scope** — Ontario Regulation 163/24, BUILDING CODE, under the Building Code Act, 1992, S.O. 1992, c. 23. Sections 1, 2, 3 and 4, in English and in French. Nothing beyond those four sections is in scope.
 
-[Claim #1804](https://github.com/richardsondx/lean-canadian-law/issues/1804) · Registered block `on-regulation-240163` in [docs/claim-catalog.json](https://github.com/richardsondx/lean-canadian-law/blob/main/docs/claim-catalog.json) · Scope record [docs/scope-review.json](docs/scope-review.json) in this repository.
+[Claim #1804](https://github.com/richardsondx/lean-canadian-law/issues/1804) · Registered block `on-regulation-240163` in [docs/claim-catalog.json](https://github.com/richardsondx/lean-canadian-law/blob/main/docs/claim-catalog.json) · Scope record [docs/scope-review.json](../../docs/scope-review.json) in this repository.
 
 The catalogue entry at the time of claiming held holder `null`, draft `null`, missing `false`, requires `[]` and review `false`. No earlier central issue, regional issue or open regional PR was found for this ID. The scope record gives status `needs-reading`. This review identifies the source for a later review. It encodes no rules and claims no acceptance.
 
 ## Pinned source
 
-Ontario e-Laws is the official source of consolidated Ontario law under the Legislation Act, 2006. This repository was built from the e-Laws fetch taken on Dec 8, 2026, at a currency date of November 27, 2026 (see [REPRODUCE.md](REPRODUCE.md)).
+Ontario e-Laws is the official source of consolidated Ontario law under the Legislation Act, 2006. This repository was built from the e-Laws fetch taken on Dec 8, 2026, at a currency date of November 27, 2026 (see [REPRODUCE.md](../../REPRODUCE.md)).
 
 - Scope record revision: `560dff10283443a7f5847fc14bda3a6a9c0ccd5e`, instrument `regulation/240163`, sections `1, 2, 3, 4` in both languages.
-- English structural evidence: [Gen/en-regulations-15.lean](Gen/en-regulations-15.lean), chapter `regulation/240163`, title "BUILDING CODE", sections 1 to 4. Section 2 carries clauses (a) and (b) and subsection (2).
-- French structural evidence: [Gen/fr-regulations-13.lean](Gen/fr-regulations-13.lean), chapter `reglement/240163`, title "CODE DU BÂTIMENT", sections 1 to 4, with the same section 2 structure.
+- English structural evidence: [Gen/en-regulations-15.lean](../../Gen/en-regulations-15.lean), chapter `regulation/240163`, title "BUILDING CODE", sections 1 to 4. Section 2 carries clauses (a) and (b) and subsection (2).
+- French structural evidence: [Gen/fr-regulations-13.lean](../../Gen/fr-regulations-13.lean), chapter `reglement/240163`, title "CODE DU BÂTIMENT", sections 1 to 4, with the same section 2 structure.
 - This block is not registered in the central `docs/steward-text.json` baseline list, so no deterministic Text receipt applies to it. The existing human approval path applies: a separate reviewer must approve the final head of this PR before merge.
 
 ## Current official text, checked Dec 20, 2026
@@ -49,6 +49,6 @@ The French version carries the same four sections, the same transition dates, an
 
 ## Reproduction
 
-1. Read the scope record for `on-regulation-240163` in [docs/scope-review.json](docs/scope-review.json) and confirm the revision, instrument and section lists above.
-2. Check the two structural entries: search `240163` in [Gen/en-regulations-15.lean](Gen/en-regulations-15.lean) and in [Gen/fr-regulations-13.lean](Gen/fr-regulations-13.lean), and compare the section labels and the section 2 subdivisions.
+1. Read the scope record for `on-regulation-240163` in [docs/scope-review.json](../../docs/scope-review.json) and confirm the revision, instrument and section lists above.
+2. Check the two structural entries: search `240163` in [Gen/en-regulations-15.lean](../../Gen/en-regulations-15.lean) and in [Gen/fr-regulations-13.lean](../../Gen/fr-regulations-13.lean), and compare the section labels and the section 2 subdivisions.
 3. Fetch the current official text from the two e-Laws API endpoints named above, run `shasum -a 256` on each file, and compare the section list, the section 1 amendment document date, and the section 2 dates against this record. A different fingerprint with the same section list and dates points to a metadata or consolidation change; a different date in section 1 is a scope change and needs a new review.
