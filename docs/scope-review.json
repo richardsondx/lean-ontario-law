@@ -19,8 +19,8 @@
         "5"
       ]
     },
-    "estimatedRules": 21,
-    "definitionClosure": 8,
+    "estimatedRules": 22,
+    "definitionClosure": 10,
     "status": "reviewed",
     "evidence": {
       "en": "Gen/en-regulations-01.lean",
