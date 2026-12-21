@@ -19,9 +19,9 @@
         "5"
       ]
     },
-    "estimatedRules": null,
-    "definitionClosure": null,
-    "status": "needs-reading",
+    "estimatedRules": 22,
+    "definitionClosure": 10,
+    "status": "reviewed",
     "evidence": {
       "en": "Gen/en-regulations-01.lean",
       "fr": "Gen/fr-regulations-01.lean"
